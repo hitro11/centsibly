@@ -5,6 +5,7 @@
         "incremental": true,
         "rootDir": "src",
         "outDir": "dist",
+        "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
         "moduleResolution": "nodenext",
         "target": "ESNext",
         "module": "NodeNext",

@@ -5,6 +5,7 @@ import {
     OnDestroy,
     OnInit,
     signal,
+    ViewChild,
 } from '@angular/core';
 import { BrnSeparatorComponent } from '@spartan-ng/ui-separator-brain';
 import { HlmSeparatorDirective } from '@spartan-ng/ui-separator-helm';
@@ -29,6 +30,7 @@ import { HlmFormFieldModule } from '@spartan-ng/ui-formfield-helm';
 import { HlmToasterComponent } from '@spartan-ng/ui-sonner-helm';
 import { SetupExpensesComponent } from '../../setup-account-container/setup-expenses/setup-expenses.component';
 import { SetupIncomeComponent } from '../../setup-account-container/setup-income/setup-income.component';
+import { defer, finalize } from 'rxjs';
 @Component({
     selector: 'app-settings-container',
     standalone: true,
@@ -57,6 +59,7 @@ export class SettingsContainerComponent implements OnInit {
     router = inject(Router);
     userService = inject(UserService);
     localStorageService = inject(LocalStorageService);
+    @ViewChild(SetupExpensesComponent) expensesForm?: SetupExpensesComponent;
 
     maxIncomeLength = 10;
     currentSection = signal<number>(0);
@@ -64,8 +67,10 @@ export class SettingsContainerComponent implements OnInit {
 
     isIncomeValid = signal<boolean>(false);
     isExpensesValid = signal<boolean>(false);
+    isSaving = signal<boolean>(false);
+    private didLastSaveFail = false;
     isSubmitEnabled = computed(
-        () => this.isExpensesValid() && this.isIncomeValid()
+        () => this.isExpensesValid() && this.isIncomeValid() && !this.isSaving()
     );
 
     accountInfo: DeepPartialWithNull<AccountInfo> = {
@@ -85,16 +90,36 @@ export class SettingsContainerComponent implements OnInit {
     }
 
     async onSubmit() {
-        if (
+        const hasChanges =
             JSON.stringify(this.accountInfo) !==
-            JSON.stringify(this.originalAccountInfo)
-        ) {
-            this.budgetService
-                .onAccountSetupFormSubmit(this.accountInfo)
-                .subscribe((resp) => {
-                    this.showToast();
-                });
+            JSON.stringify(this.originalAccountInfo);
+
+        if (!hasChanges && !this.didLastSaveFail) {
+            return;
         }
+
+        // copied, as the form can still be edited during the request
+        const submitted = { ...this.accountInfo };
+        this.isSaving.set(true);
+
+        // defer also routes validation errors thrown by the service to `error`
+        defer(() =>
+            this.budgetService.onAccountSetupFormSubmit({ ...submitted })
+        )
+            .pipe(finalize(() => this.isSaving.set(false)))
+            .subscribe({
+                next: () => {
+                    this.originalAccountInfo = submitted;
+                    this.didLastSaveFail = false;
+                    this.showToast();
+                },
+                error: (error: unknown) => {
+                    // the server may have saved part of it, so always allow a resend
+                    this.didLastSaveFail = true;
+                    console.error('Error saving settings', error);
+                    this.showErrorToast();
+                },
+            });
     }
 
     resetSettings() {
@@ -103,6 +128,10 @@ export class SettingsContainerComponent implements OnInit {
 
     showToast() {
         toast('Settings successfully updated', {});
+    }
+
+    showErrorToast() {
+        toast.error("Couldn't save settings. Please try again.");
     }
 
     onIncomeFormValidityChanged($event: boolean) {
@@ -121,6 +150,8 @@ export class SettingsContainerComponent implements OnInit {
     ) {
         this.accountInfo.currency = formValue?.currency;
         this.accountInfo.income = formValue?.income;
+        // accountInfo is mutated, so the expenses form gets no ngOnChanges
+        this.expensesForm?.revalidate();
     }
 
     onExpenseFormDataUpdated(

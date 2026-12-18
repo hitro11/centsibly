@@ -8,6 +8,10 @@ import {
     getPreviousYearMonth,
 } from '@centsibly/utils/utils';
 import { UserService } from './user-service.js';
+import { TransactionService } from './transaction.service.server.js';
+import { isDeepStrictEqual } from 'node:util';
+
+const MAX_WRITE_ATTEMPTS = 5;
 
 export class BudgetService {
     static async createBudget(
@@ -95,49 +99,128 @@ export class BudgetService {
         return budget ?? null;
     }
 
+    /**
+     * Applies the saved account to the current month's budget, if one exists.
+     * Spending is totalled from transactions by category name, so a renamed
+     * category starts without spending.
+     */
+    static async syncCurrentBudget(email: string): Promise<void> {
+        const month = getCurrentYearMonth();
+        const budget = await this.getBudget(email, month);
+
+        if (!budget) {
+            return;
+        }
+
+        const budgetsCollection = (await database()).collection<Budget>(
+            COLLECTIONS.BUDGETS
+        );
+
+        await this.writeUntilCurrent(
+            async () => {
+                const { currency, income, expenses } =
+                    await UserService.getAccount(email);
+                const spent = await this.getSpentByCategory(email, month);
+
+                // `actual` is omitted rather than set to 0, which ExpenseSchema rejects
+                const syncedExpenses = expenses.map(({ name, amount }) => {
+                    const actual = spent.get(name);
+                    return actual === undefined
+                        ? { name, amount }
+                        : { name, amount, actual };
+                });
+
+                return { currency, income, expenses: syncedExpenses };
+            },
+            (fields) =>
+                budgetsCollection.updateOne(
+                    { _id: budget._id },
+                    { $set: fields }
+                )
+        );
+    }
+
+    private static async getSpentByCategory(
+        email: string,
+        month: YearMonth
+    ): Promise<Map<string, number>> {
+        const transactions = await TransactionService.getTransactions(
+            email,
+            month
+        );
+
+        const spent = new Map<string, number>();
+        for (const { category, amount } of transactions) {
+            spent.set(category, (spent.get(category) ?? 0) + amount);
+        }
+
+        return spent;
+    }
+
+    /**
+     * Writes a value derived from other collections, then derives it again and
+     * rewrites if it changed, so that a slow request can't leave stale data.
+     */
+    private static async writeUntilCurrent<T>(
+        derive: () => Promise<T>,
+        write: (value: T) => Promise<unknown>
+    ): Promise<void> {
+        let value = await derive();
+
+        for (let attempt = 0; attempt < MAX_WRITE_ATTEMPTS; attempt++) {
+            await write(value);
+            const latest = await derive();
+
+            if (isDeepStrictEqual(value, latest)) {
+                return;
+            }
+            value = latest;
+        }
+
+        throw new Error('Budget kept changing while it was being updated');
+    }
+
     static async updateBudgetActualsAfterTransaction(
         email: string,
         transactions: Transaction[]
     ) {
         try {
-            const budget = await this.getCurrentBudget(email);
+            const month = getCurrentYearMonth();
+            const budget = await this.getBudget(email, month);
 
             if (!budget) {
                 throw new Error('Budget not found');
-                return;
             }
 
             const budgetsCollection = (await database()).collection<Budget>(
                 COLLECTIONS.BUDGETS
             );
+            const categories = new Set(transactions.map((t) => t.category));
 
-            for (const transaction of transactions) {
-                const i = budget.expenses.findIndex(
-                    (expense) => transaction.category === expense.name
-                );
+            for (const category of categories) {
+                if (!budget.expenses.some(({ name }) => name === category)) {
+                    logger.warn({ category }, 'Category is not in the budget');
+                }
 
-                const update =
-                    'actual' in budget.expenses[i]
-                        ? {
-                              $inc: {
-                                  [`expenses.${i}.actual`]: transaction.amount,
-                              },
-                          }
-                        : {
-                              $set: {
-                                  [`expenses.${i}.actual`]: transaction.amount,
-                              },
-                          };
-
-                await budgetsCollection.updateOne(
-                    {
-                        email: email.toLowerCase(),
-                        month: getCurrentYearMonth(),
-                    },
-                    update
+                // matched by name, as a settings save can reorder the array.
+                // Still runs if missing, as a save may be adding the category.
+                await this.writeUntilCurrent(
+                    async () =>
+                        (await this.getSpentByCategory(email, month)).get(
+                            category
+                        ),
+                    (actual) =>
+                        budgetsCollection.updateOne(
+                            { _id: budget._id },
+                            { $set: { 'expenses.$[expense].actual': actual } },
+                            { arrayFilters: [{ 'expense.name': category }] }
+                        )
                 );
             }
-        } catch (error) {}
+        } catch (error) {
+            // not rethrown: the transaction is saved, so a retry would duplicate it
+            logger.error(error, 'Failed to update budget after transaction');
+        }
     }
 
     static async createBudgetsForNewMonth(): Promise<void> {

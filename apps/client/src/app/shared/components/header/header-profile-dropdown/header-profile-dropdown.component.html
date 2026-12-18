@@ -19,7 +19,7 @@
             </button>
 
             <button
-                (click)="signInOrSignOut()"
+                (click)="signInOrSignOut(signOutDialog)"
                 hlmMenuItem
                 class="py-3 hover:cursor-pointer"
             >
@@ -36,3 +36,33 @@
         </hlm-menu-group>
     </hlm-menu>
 </ng-template>
+
+<!-- Must stay outside the menu template, which is destroyed on item click -->
+<hlm-alert-dialog
+    #signOutDialog="hlmAlertDialog"
+    (closed)="onSignOutDialogClosed($event)"
+>
+    <hlm-alert-dialog-content
+        *brnAlertDialogContent="let ctx"
+        class="w-[calc(100vw-2rem)] max-w-md md:w-[28rem]"
+    >
+        <hlm-alert-dialog-header>
+            <h2 hlmAlertDialogTitle>Sign out?</h2>
+            <p hlmAlertDialogDescription>
+                You'll need to sign in again to access your budget.
+            </p>
+        </hlm-alert-dialog-header>
+        <hlm-alert-dialog-footer>
+            <button type="button" hlmAlertDialogCancel (click)="ctx.close()">
+                Cancel
+            </button>
+            <button
+                type="button"
+                hlmAlertDialogAction
+                (click)="ctx.close(true)"
+            >
+                Sign Out
+            </button>
+        </hlm-alert-dialog-footer>
+    </hlm-alert-dialog-content>
+</hlm-alert-dialog>

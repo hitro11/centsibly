@@ -24,6 +24,17 @@ import {
 } from '@spartan-ng/ui-menu-helm';
 import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
 import { BrnMenuTriggerDirective } from '@spartan-ng/ui-menu-brain';
+import { BrnAlertDialogContentDirective } from '@spartan-ng/ui-alertdialog-brain';
+import {
+    HlmAlertDialogActionButtonDirective,
+    HlmAlertDialogCancelButtonDirective,
+    HlmAlertDialogComponent,
+    HlmAlertDialogContentComponent,
+    HlmAlertDialogDescriptionDirective,
+    HlmAlertDialogFooterComponent,
+    HlmAlertDialogHeaderComponent,
+    HlmAlertDialogTitleDirective,
+} from '@spartan-ng/ui-alertdialog-helm';
 import { Router } from '@angular/router';
 import { UserService } from '../../../../setup-account-container/services/user.service';
 
@@ -43,6 +54,15 @@ import { UserService } from '../../../../setup-account-container/services/user.s
         HlmMenuGroupComponent,
         HlmButtonDirective,
         HlmIconComponent,
+        BrnAlertDialogContentDirective,
+        HlmAlertDialogActionButtonDirective,
+        HlmAlertDialogCancelButtonDirective,
+        HlmAlertDialogComponent,
+        HlmAlertDialogContentComponent,
+        HlmAlertDialogDescriptionDirective,
+        HlmAlertDialogFooterComponent,
+        HlmAlertDialogHeaderComponent,
+        HlmAlertDialogTitleDirective,
     ],
     templateUrl: './header-profile-dropdown.component.html',
     styleUrl: './header-profile-dropdown.component.scss',
@@ -65,10 +85,17 @@ export class HeaderProfileDropdownComponent {
     email = this.userService.email;
     isUserLoggedIn = this.authService.isUserLoggedIn;
 
-    signInOrSignOut() {
+    signInOrSignOut(signOutDialog: HlmAlertDialogComponent) {
         return this.isUserLoggedIn()
-            ? this.authService.signout()
+            ? signOutDialog.open()
             : this.router.navigate(['/auth']);
+    }
+
+    // Not called from the button, which stays clickable during the close delay
+    onSignOutDialogClosed(confirmed?: boolean): void {
+        if (confirmed) {
+            this.authService.signout();
+        }
     }
 
     onSettingsButtonClick(): void {

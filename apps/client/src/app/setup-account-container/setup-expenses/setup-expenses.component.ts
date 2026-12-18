@@ -37,7 +37,6 @@ import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
 import { deepCopy } from '../../shared/utils';
 import {
     AMOUNT_REGEX,
-    DEBOUNCE_TIME_MS,
     MAX_NUMBER_VALUE,
     STRING_REGEX,
 } from '@centsibly/utils/constants';
@@ -56,7 +55,7 @@ import {
 } from '@spartan-ng/ui-alert-helm';
 import { BudgetService } from '../services/budget/budget.service';
 import { Router } from '@angular/router';
-import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { Subject, takeUntil } from 'rxjs';
 import { LocalStorageService } from '../../shared/services/local-storage.service';
 import { DeepPartialWithNull } from '../../shared/types';
 
@@ -139,37 +138,27 @@ export class SetupExpensesComponent implements OnInit, OnChanges, OnDestroy {
     constructor() {}
 
     ngOnInit(): void {
-        this.form.valueChanges
-            .pipe(debounceTime(DEBOUNCE_TIME_MS), takeUntil(this.destroy$))
-            .subscribe(() => {
-                const isFormValid = this.form.valid;
-                this.validityChanged.emit(isFormValid);
+        this.form.valueChanges.pipe(takeUntil(this.destroy$)).subscribe(() => {
+            const isFormValid = this.form.valid;
+            this.validityChanged.emit(isFormValid);
 
-                const expenses = this.generateOutputObject(
-                    this.form.value.expenses
-                );
-                this.outputtedFormData.emit(expenses);
-            });
+            const expenses = this.generateOutputObject(
+                this.form.value.expenses
+            );
+            this.outputtedFormData.emit(expenses);
+        });
     }
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes['inputData']) {
-            if (changes['inputData']?.firstChange) {
-                while (this.expensesFormControlArray.length > 0) {
-                    this.expensesFormControlArray.removeAt(0);
-                }
-
-                if (!this.inputData()?.expenses?.length) {
-                    this.addExpense();
-                } else {
-                    for (const expense of this.inputData()?.expenses ?? []) {
-                        this.addExpense(
-                            expense?.name ?? '',
-                            expense?.amount ?? 0
-                        );
-                    }
-                }
+            // setup echoes each edit back, so only rebuild if the input differs
+            if (
+                changes['inputData'].firstChange ||
+                !this.doesFormMatchInput()
+            ) {
+                this.rebuildForm();
             }
+            this.revalidate();
 
             setTimeout(() => {
                 this.validityChanged.emit(this.form.valid);
@@ -203,13 +192,48 @@ export class SetupExpensesComponent implements OnInit, OnChanges, OnDestroy {
         return { expenses: expensesObj };
     }
 
-    addExpense(name?: string, amount?: number) {
+    /** Call when income changes, as the total check depends on it. */
+    revalidate() {
+        this.expensesFormControlArray.updateValueAndValidity({
+            emitEvent: false,
+        });
+        this.validityChanged.emit(this.form.valid);
+    }
+
+    private doesFormMatchInput(): boolean {
+        const shown = this.generateOutputObject(this.form.value.expenses);
+        const given = this.generateOutputObject(
+            this.inputData()?.expenses ?? undefined
+        );
+        return JSON.stringify(shown) === JSON.stringify(given);
+    }
+
+    private rebuildForm() {
+        // silent, as partial output would overwrite the data being loaded
+        const options = { emitEvent: false };
+        const expenses = this.inputData()?.expenses ?? [];
+
+        this.expensesFormControlArray.clear(options);
+
+        if (!expenses.length) {
+            this.addExpense(undefined, undefined, options);
+        }
+        for (const expense of expenses) {
+            this.addExpense(expense?.name ?? '', expense?.amount ?? 0, options);
+        }
+    }
+
+    addExpense(
+        name?: string,
+        amount?: number,
+        options?: { emitEvent: boolean }
+    ) {
         const newExpense = this.fb.group({
             name: [name, this.expenseNameValidators],
             amount: [amount, this.expenseAmountValidators],
         });
 
-        this.expensesFormControlArray?.push(newExpense);
+        this.expensesFormControlArray?.push(newExpense, options);
         // newExpense.markAllAsTouched();
         // newExpense.markAsDirty();
         // newExpense.updateValueAndValidity();

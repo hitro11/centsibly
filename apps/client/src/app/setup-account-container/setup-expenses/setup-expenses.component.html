@@ -19,7 +19,7 @@
         </div>
 
         <ng-container formArrayName="expenses">
-            @for (expense of expensesFormControlArray.controls; track $index) {
+            @for (expense of expensesFormControlArray.controls; track expense) {
                 <section class="mb-8 p-6" hlmCard>
                     <div
                         cardContent

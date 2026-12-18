@@ -24,7 +24,6 @@ import {
     MAX_NUMBER_VALUE,
     AMOUNT_REGEX,
     CURRENCIES,
-    DEBOUNCE_TIME_MS,
 } from '@centsibly/utils/constants';
 import { AccountInfo } from 'utils/schemas/schemas';
 import { BudgetService } from '../services/budget/budget.service';
@@ -34,7 +33,7 @@ import {
     BrnPopoverTriggerDirective,
 } from '@spartan-ng/ui-popover-brain';
 import { HlmPopoverContentDirective } from '@spartan-ng/ui-popover-helm';
-import { debounceTime, filter, Subject, takeUntil } from 'rxjs';
+import { filter, Subject, takeUntil } from 'rxjs';
 import { LocalStorageService } from '../../shared/services/local-storage.service';
 import { DeepPartialWithNull } from '../../shared/types';
 
@@ -103,21 +102,26 @@ export class SetupIncomeComponent implements OnInit, OnChanges, OnDestroy {
     constructor() {}
 
     ngOnInit(): void {
-        this.form.valueChanges
-            .pipe(debounceTime(DEBOUNCE_TIME_MS), takeUntil(this.destroy$))
-            .subscribe(() => {
-                const isFormValid = this.form.valid;
-                this.validityChanged.emit(isFormValid);
-                this.outputtedFormData.emit(this.form.value);
-            });
+        this.form.valueChanges.pipe(takeUntil(this.destroy$)).subscribe(() => {
+            const isFormValid = this.form.valid;
+            this.validityChanged.emit(isFormValid);
+            this.outputtedFormData.emit(this.form.value);
+        });
     }
 
     ngOnChanges(changes: SimpleChanges): void {
         if (changes['inputData'] && changes['inputData'].currentValue) {
-            this.form.controls['currency'].setValue(
-                this.inputData()?.currency ?? 'CAD'
-            );
-            this.form.controls['income'].setValue(this.inputData()?.income);
+            const { currency, income } = this.form.controls;
+            const newCurrency = this.inputData()?.currency ?? 'CAD';
+            const newIncome = this.inputData()?.income;
+
+            // setup echoes each edit back, and rewriting it would turn "12.0" into "12"
+            if (currency.value !== newCurrency) {
+                currency.setValue(newCurrency, { emitEvent: false });
+            }
+            if (income.value !== newIncome) {
+                income.setValue(newIncome, { emitEvent: false });
+            }
             this.validityChanged.emit(this.form.valid);
         }
     }

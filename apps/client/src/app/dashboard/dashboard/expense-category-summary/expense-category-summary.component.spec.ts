@@ -14,6 +14,11 @@ describe('ExpenseCategorySummaryComponent', () => {
 
     fixture = TestBed.createComponent(ExpenseCategorySummaryComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('expense', {
+      name: 'groceries',
+      amount: 100,
+      actual: 40,
+    });
     fixture.detectChanges();
   });
 

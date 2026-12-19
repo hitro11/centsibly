@@ -89,6 +89,7 @@
                     "options": {
                         "polyfills": ["zone.js", "zone.js/testing"],
                         "tsConfig": "tsconfig.spec.json",
+                        "exclude": ["**/*.ignore.spec.ts"],
                         "inlineStyleLanguage": "scss",
                         "assets": [
                             {

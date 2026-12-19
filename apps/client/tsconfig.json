@@ -132,7 +132,7 @@
             "@spartan-ng/ui-typography-helm": [
                 "./src/libs/ui/ui-typography-helm/src/index.ts"
             ],
-            "utils/*": ["../../packages/utils/src/*"]
+            "utils/*": ["../../packages/utils/dist/*"]
         }
     },
     "angularCompilerOptions": {

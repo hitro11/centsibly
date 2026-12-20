@@ -90,6 +90,7 @@ export class SetupExpensesComponent implements OnInit, OnChanges, OnDestroy {
         DeepPartialWithNull<{
             expenses: AccountInfo['expenses'];
             income: AccountInfo['income'];
+            currency: AccountInfo['currency'];
         }>
     >();
 
@@ -173,6 +174,27 @@ export class SetupExpensesComponent implements OnInit, OnChanges, OnDestroy {
 
     get expensesFormControlArray() {
         return this.form.controls['expenses'] as FormArray;
+    }
+
+    get income(): number {
+        return this.inputData()?.income ?? 0;
+    }
+
+    get currency(): string {
+        return this.inputData()?.currency ?? 'CAD';
+    }
+
+    /** Sum of the amounts currently entered in the form. */
+    get totalExpenses(): number {
+        return this.expensesFormControlArray.controls.reduce(
+            (total, control) => total + (Number(control.value?.amount) || 0),
+            0
+        );
+    }
+
+    /** Income left after the expenses entered so far; negative if overspent. */
+    get remainingIncome(): number {
+        return this.income - this.totalExpenses;
     }
 
     generateOutputObject(expenses: unknown[] | undefined): DeepPartialWithNull<{

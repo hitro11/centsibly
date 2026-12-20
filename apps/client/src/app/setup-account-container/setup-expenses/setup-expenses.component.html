@@ -18,6 +18,20 @@
             }
         </div>
 
+        <p
+            class="bg-background sticky top-0 z-10 mb-4 py-2 text-center text-lg font-medium"
+            [ngClass]="{ 'text-destructive': remainingIncome < 0 }"
+            data-testid="remaining-income"
+        >
+            Remaining:
+            {{
+                remainingIncome
+                    | currency: currency : 'symbol-narrow' : '1.0-2'
+            }}
+            of
+            {{ income | currency: currency : 'symbol-narrow' : '1.0-2' }}
+        </p>
+
         <ng-container formArrayName="expenses">
             @for (expense of expensesFormControlArray.controls; track expense) {
                 <section class="mb-8 p-6" hlmCard>

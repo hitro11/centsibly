@@ -37,7 +37,7 @@ import {
     BrnDialogTriggerDirective,
 } from '@spartan-ng/ui-dialog-brain';
 import { AddTransactionComponent } from '../add-transaction/add-transaction.component';
-import { Budget, Expense, Transaction } from 'utils/schemas/schemas';
+import { Budget, Transaction } from 'utils/schemas/schemas';
 import { dateToReadableText, getCurrentYearMonth } from 'utils/utils/utils';
 import { CHART_COLOR_SURPLUS } from '../../shared/constants';
 import { ExpenseCategorySummaryComponent } from './expense-category-summary/expense-category-summary.component';
@@ -50,8 +50,6 @@ import {
 import { Router, RouterModule } from '@angular/router';
 import { TransactionsListComponent } from './transactions-list/transactions-list.component';
 import { TransactionService } from '../services/transaction.service';
-import { HlmSeparatorDirective } from '@spartan-ng/ui-separator-helm';
-import { BrnSeparatorComponent } from '@spartan-ng/ui-separator-brain';
 import { HlmSpinnerComponent } from '@spartan-ng/ui-spinner-helm';
 import { ChartService } from '../../charts/chart.service';
 import { UserService } from '../../setup-account-container/services/user.service';
@@ -68,7 +66,8 @@ import {
     takeUntil,
     tap,
 } from 'rxjs';
-import { AsyncPipe, NgClass } from '@angular/common';
+import { AsyncPipe, CurrencyPipe } from '@angular/common';
+import { BudgetOverview, buildBudgetOverview } from './budget-overview';
 
 @Component({
     selector: 'app-dashboard',
@@ -89,11 +88,9 @@ import { AsyncPipe, NgClass } from '@angular/common';
         HlmAlertIconDirective,
         RouterModule,
         TransactionsListComponent,
-        HlmSeparatorDirective,
-        BrnSeparatorComponent,
         HlmSpinnerComponent,
         AsyncPipe,
-        NgClass,
+        CurrencyPipe,
         HlmAlertDirective,
         HlmAlertDescriptionDirective,
         HlmAlertIconDirective,
@@ -125,8 +122,7 @@ export class DashboardComponent implements OnInit, AfterViewChecked, OnDestroy {
     private chartReady$ = new BehaviorSubject<boolean>(false);
     transactions$?: Observable<LoadState<Transaction[]>>;
     budget$?: Observable<LoadState<Budget>>;
-    expenses$?: Observable<Expense[] | null>;
-    income$?: Observable<number | null>;
+    overview$?: Observable<BudgetOverview | null>;
 
     constructor() {
         effect(() => {
@@ -181,21 +177,17 @@ export class DashboardComponent implements OnInit, AfterViewChecked, OnDestroy {
             startWith({ status: 'loading' } satisfies LoadState<Budget>)
         );
 
-        this.expenses$ = this.budget$.pipe(
-            filter(
-                (budget): budget is { status: 'success'; data: Budget } =>
-                    budget.status === 'success'
+        this.overview$ = combineLatest([this.budget$, this.transactions$]).pipe(
+            map(([budget, transactions]) =>
+                budget.status === 'success' && budget.data
+                    ? buildBudgetOverview(
+                          budget.data,
+                          transactions.status === 'success'
+                              ? (transactions.data ?? undefined)
+                              : undefined
+                      )
+                    : null
             ),
-            map((budget) => budget?.data?.expenses),
-            takeUntil(this.destroy$)
-        );
-
-        this.income$ = this.budget$?.pipe(
-            filter(
-                (budget): budget is { status: 'success'; data: Budget } =>
-                    budget.status === 'success'
-            ),
-            map((budget) => budget?.data?.income),
             takeUntil(this.destroy$)
         );
 

@@ -3,26 +3,27 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ExpenseCategorySummaryComponent } from './expense-category-summary.component';
 
 describe('ExpenseCategorySummaryComponent', () => {
-  let component: ExpenseCategorySummaryComponent;
-  let fixture: ComponentFixture<ExpenseCategorySummaryComponent>;
+    let component: ExpenseCategorySummaryComponent;
+    let fixture: ComponentFixture<ExpenseCategorySummaryComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ExpenseCategorySummaryComponent]
-    })
-    .compileComponents();
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [ExpenseCategorySummaryComponent],
+        }).compileComponents();
 
-    fixture = TestBed.createComponent(ExpenseCategorySummaryComponent);
-    component = fixture.componentInstance;
-    fixture.componentRef.setInput('expense', {
-      name: 'groceries',
-      amount: 100,
-      actual: 40,
+        fixture = TestBed.createComponent(ExpenseCategorySummaryComponent);
+        component = fixture.componentInstance;
+        fixture.componentRef.setInput('currency', 'CAD');
+        fixture.componentRef.setInput('category', {
+            name: 'groceries',
+            budgeted: 100,
+            spent: 140,
+        });
+        fixture.detectChanges();
     });
-    fixture.detectChanges();
-  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    it('should cap the bar and flag overspending', () => {
+        expect(component.percentSpent()).toBe(100);
+        expect(fixture.nativeElement.textContent).toContain('over budget');
+    });
 });

@@ -1,101 +1,144 @@
-<div class="mt-8 flex min-h-[calc(100dvh-81px-48px)] flex-col">
-    <div class="flex-1">
-        <h1 class="text-center text-5xl lg:text-6xl">
-            {{ monthasReadableText }}
-        </h1>
+<div class="mx-auto mt-4 max-w-6xl pb-24 lg:pb-8">
+    <hlm-dialog>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-3xl font-semibold lg:text-4xl">
+                {{ monthasReadableText }}
+            </h1>
 
-        <div class="mt-12"></div>
+            @if (overview$ | async) {
+                <button
+                    type="button"
+                    class="!hidden lg:!inline-flex"
+                    hlmBtn
+                    brnDialogTrigger
+                >
+                    <hlm-icon size="sm" name="lucidePlus" class="mr-2" />
+                    Add transaction
+                </button>
 
+                <button
+                    type="button"
+                    title="Add a transaction"
+                    class="!fixed bottom-6 right-6 z-50 scale-[125%] shadow-lg dark:bg-gray-800 lg:!hidden"
+                    hlmBtn
+                    brnDialogTrigger
+                    size="icon"
+                    variant="outline"
+                >
+                    <hlm-icon size="xl" name="lucidePlus" />
+                </button>
+            }
+        </div>
+
+        <hlm-dialog-content
+            *brnDialogContent="let ctx"
+            class="!w-[calc(100vw-2rem)]"
+        >
+            <hlm-dialog-header>
+                <app-add-transaction
+                    [expenses]="(overview$ | async)?.budget?.expenses ?? []"
+                    (transactionSubmitted)="doNothing()"
+                    (dialogClosed)="onTransactionScreenClosed()"
+                ></app-add-transaction>
+            </hlm-dialog-header>
+            <hlm-dialog-footer></hlm-dialog-footer>
+        </hlm-dialog-content>
+    </hlm-dialog>
+
+    <div class="mt-6">
         @if (budget$ | async; as budget) {
             @if (budget.status === 'loading') {
                 <div class="flex items-center justify-center">
                     <hlm-spinner class="size-16" />
                 </div>
             } @else if (budget.status === 'success' && budget.data) {
-                <div class="mt-20">
-                    <h1 class="ml-4 text-center text-4xl lg:mt-24 lg:text-4xl">
-                        Income
-                    </h1>
-
-                    <div
-                        class="mt-4 flex flex-row flex-wrap justify-center gap-4 lg:mt-4"
-                    >
-                        <span class="text-3xl text-green-700"
-                            >${{ income$ | async }}</span
-                        >
-                    </div>
-                </div>
-
-                <div class="mb-12 mt-12">
-                    <brn-separator hlmSeparator />
-                </div>
-
-                <div class="">
-                    <h1 class="ml-4 text-center text-4xl lg:mt-24 lg:text-4xl">
-                        Expense Categories
-                    </h1>
-
-                    <div
-                        class="mt-6 flex flex-row flex-wrap justify-center gap-4 lg:mt-4"
-                    >
-                        @for (expense of expenses$ | async; track $index) {
-                            <div class="mt-4 w-full md:w-[50%] lg:w-[25%]">
-                                <app-expense-category-summary
-                                    [expense]="expense"
-                                ></app-expense-category-summary>
-                            </div>
-                        }
-                    </div>
-                </div>
-
-                <div class="mb-12 mt-12">
-                    <brn-separator hlmSeparator />
-                </div>
-
-                <div class="">
-                    <h1 class="text-center text-4xl lg:text-4xl">Summary</h1>
-                    <div class="">
-                        <canvas
-                            #budgetSummary
-                            class="!m-auto !mt-12 !block !w-[100%] md:!h-[50%] md:!w-[50%] lg:!h-[35%] lg:!w-[35%]"
-                            id="budgetSummary"
-                        ></canvas>
-                    </div>
-                </div>
-
-                <div class="fixed bottom-6 right-6 z-50">
-                    <hlm-dialog>
-                        <div class="mb-4 mr-2 flex flex-row justify-end">
-                            <button
-                                type="button"
-                                title="Add a transaction"
-                                class="scale-[125%] shadow-lg dark:bg-gray-800"
-                                hlmBtn
-                                brnDialogTrigger
-                                size="icon"
-                                variant="outline"
-                            >
-                                <hlm-icon size="xl" name="lucidePlus" />
-                            </button>
+                @if (overview$ | async; as overview) {
+                    <div class="grid gap-4 sm:grid-cols-3">
+                        <div class="rounded-lg border border-border p-4">
+                            <h2 class="text-sm text-muted-foreground">
+                                Income
+                            </h2>
+                            <p class="mt-1 text-3xl font-semibold">
+                                {{
+                                    overview.budget.income
+                                        | currency
+                                            : overview.budget.currency
+                                            : 'symbol-narrow'
+                                            : '1.0-2'
+                                }}
+                            </p>
                         </div>
+                        <div class="rounded-lg border border-border p-4">
+                            <h2 class="text-sm text-muted-foreground">Spent</h2>
+                            <p class="mt-1 text-3xl font-semibold">
+                                {{
+                                    overview.spent === null
+                                        ? '—'
+                                        : (overview.spent
+                                          | currency
+                                              : overview.budget.currency
+                                              : 'symbol-narrow'
+                                              : '1.0-2')
+                                }}
+                            </p>
+                        </div>
+                        <div class="rounded-lg border border-border p-4">
+                            <h2 class="text-sm text-muted-foreground">
+                                Remaining
+                            </h2>
+                            <p
+                                class="mt-1 text-3xl font-semibold"
+                                [class.text-red-600]="
+                                    (overview.remaining ?? 0) < 0
+                                "
+                            >
+                                {{
+                                    overview.remaining === null
+                                        ? '—'
+                                        : (overview.remaining
+                                          | currency
+                                              : overview.budget.currency
+                                              : 'symbol-narrow'
+                                              : '1.0-2')
+                                }}
+                            </p>
+                        </div>
+                    </div>
 
-                        <hlm-dialog-content
-                            *brnDialogContent="let ctx"
-                            class="!w-[calc(100vw-2rem)]"
+                    <div class="mt-4 grid gap-4 lg:grid-cols-3">
+                        <section
+                            class="rounded-lg border border-border p-4 lg:col-span-2"
                         >
-                            <hlm-dialog-header>
-                                <app-add-transaction
-                                    [expenses]="(expenses$ | async) ?? []"
-                                    (transactionSubmitted)="doNothing()"
-                                    (dialogClosed)="onTransactionScreenClosed()"
-                                ></app-add-transaction>
-                            </hlm-dialog-header>
-                            <hlm-dialog-footer></hlm-dialog-footer>
-                        </hlm-dialog-content>
-                    </hlm-dialog>
-                </div>
+                            <h2 class="text-xl font-semibold">
+                                Expense categories
+                            </h2>
+                            <ul class="mt-4 space-y-5">
+                                @for (row of overview.rows; track $index) {
+                                    <li>
+                                        <app-expense-category-summary
+                                            [category]="row"
+                                            [currency]="
+                                                overview.budget.currency
+                                            "
+                                        ></app-expense-category-summary>
+                                    </li>
+                                }
+                            </ul>
+                        </section>
+
+                        <section class="rounded-lg border border-border p-4">
+                            <h2 class="text-xl font-semibold">Summary</h2>
+                            <div class="mx-auto mt-4 max-w-sm">
+                                <canvas
+                                    #budgetSummary
+                                    id="budgetSummary"
+                                ></canvas>
+                            </div>
+                        </section>
+                    </div>
+                }
             } @else if (budget.status === 'success' && !budget.data) {
-                <div hlmAlert class="mx-8">
+                <div hlmAlert class="">
                     <hlm-icon
                         hlmAlertIcon
                         name="lucideAlertTriangle"
@@ -114,11 +157,7 @@
                     </span>
                 </div>
             } @else if (budget.status === 'error') {
-                <h1 class="ml-4 text-center text-4xl lg:mt-24 lg:text-4xl">
-                    Budget
-                </h1>
-
-                <div hlmAlert variant="destructive" class="mt-8">
+                <div hlmAlert variant="destructive">
                     <hlm-icon
                         hlmAlertIcon
                         class="mt-1"
@@ -131,16 +170,10 @@
                 </div>
             }
         }
+    </div>
 
-        <div class="mb-12 mt-12">
-            <brn-separator hlmSeparator />
-        </div>
-
-        <div class="">
-            <h1 class="ml-4 text-center text-4xl lg:mt-24 lg:text-4xl">
-                Transactions
-            </h1>
-        </div>
+    <section class="mt-4 rounded-lg border border-border p-4">
+        <h2 class="text-xl font-semibold">Transactions</h2>
 
         @if (transactions$ | async; as transactions) {
             @if (transactions.status === 'loading') {
@@ -149,19 +182,19 @@
                 </div>
             } @else if (transactions.status === 'success') {
                 @if (transactions.data?.length) {
-                    <div class="mt-8 flex flex-row justify-center">
+                    <div class="mt-4 flex flex-row justify-center">
                         <app-transactions-list
                             class="flex-1"
                             [transactions]="transactions?.data ?? []"
                         ></app-transactions-list>
                     </div>
                 } @else {
-                    <p class="mt-8 text-center text-lg">
+                    <p class="mt-4 text-center text-lg">
                         No transactions present.
                     </p>
                 }
             } @else if (transactions.status === 'error') {
-                <div hlmAlert variant="destructive" class="mt-8">
+                <div hlmAlert variant="destructive" class="mt-4">
                     <hlm-icon
                         hlmAlertIcon
                         class="mt-1"
@@ -174,5 +207,5 @@
                 </div>
             }
         }
-    </div>
+    </section>
 </div>

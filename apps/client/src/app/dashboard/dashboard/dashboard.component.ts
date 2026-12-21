@@ -247,7 +247,7 @@ export class DashboardComponent implements OnInit, AfterViewChecked, OnDestroy {
                         (expense) =>
                             `${toTitleCase(expense.name)}: ${expense.amount}`
                     ),
-                    `Surplus: ${surplus}`,
+                    `Unbudgeted: ${surplus}`,
                 ],
                 datasets: [
                     {

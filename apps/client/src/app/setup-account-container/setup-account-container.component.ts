@@ -17,6 +17,17 @@ import {
     HlmCardDescriptionDirective,
     HlmCardDirective,
 } from '@spartan-ng/ui-card-helm';
+import {
+    HlmAlertDescriptionDirective,
+    HlmAlertDirective,
+    HlmAlertIconDirective,
+} from '@spartan-ng/ui-alert-helm';
+import { HlmIconComponent, provideIcons } from '@spartan-ng/ui-icon-helm';
+import { lucideAlertTriangle } from '@ng-icons/lucide';
+import { defer, finalize } from 'rxjs';
+
+const INVALID_DATA_MESSAGE = 'Please check your entries and try again.';
+const SAVE_FAILED_MESSAGE = "Couldn't save your budget. Please try again.";
 
 @Component({
     selector: 'app-setup-account-container',
@@ -31,7 +42,12 @@ import {
         HlmCardDirective,
         HlmCardContentDirective,
         HlmCardDescriptionDirective,
+        HlmAlertDirective,
+        HlmAlertDescriptionDirective,
+        HlmAlertIconDirective,
+        HlmIconComponent,
     ],
+    providers: [provideIcons({ lucideAlertTriangle })],
     templateUrl: './setup-account-container.component.html',
     styleUrl: './setup-account-container.component.scss',
 })
@@ -48,6 +64,8 @@ export class SetupAccountContainerComponent implements OnInit {
 
     isIncomeValid = signal<boolean>(false);
     isExpensesValid = signal<boolean>(false);
+    isSaving = signal<boolean>(false);
+    errorMessage = signal<string | null>(null);
 
     accountInfo: DeepPartialWithNull<AccountInfo> = {
         currency: null,
@@ -80,6 +98,8 @@ export class SetupAccountContainerComponent implements OnInit {
     }
 
     goNext() {
+        this.errorMessage.set(null);
+
         switch (this.currentSection()) {
             case 0:
                 this.currentSection.update((v) => v + 1);
@@ -97,6 +117,7 @@ export class SetupAccountContainerComponent implements OnInit {
                     this.currentSection.update((v) => v++);
                 } else {
                     console.error(validatedData.error);
+                    this.errorMessage.set(INVALID_DATA_MESSAGE);
                     return;
                 }
 
@@ -118,6 +139,7 @@ export class SetupAccountContainerComponent implements OnInit {
                     this.accountInfo.expenses = validatedData.data.expenses;
                 } else {
                     console.error(validatedData.error);
+                    this.errorMessage.set(INVALID_DATA_MESSAGE);
                     return;
                 }
 
@@ -148,14 +170,26 @@ export class SetupAccountContainerComponent implements OnInit {
                 break;
         }
 
+        this.errorMessage.set(null);
         this.currentSection.update((v) => v - 1);
     }
 
     onSubmit() {
-        this.budgetService
-            .onAccountSetupFormSubmit(this.accountInfo)
-            .subscribe(() => {
-                this.router.navigate(['/dashboard']);
+        this.isSaving.set(true);
+
+        // defer also routes validation errors thrown by the service to `error`
+        defer(() =>
+            this.budgetService.onAccountSetupFormSubmit(this.accountInfo)
+        )
+            .pipe(finalize(() => this.isSaving.set(false)))
+            .subscribe({
+                next: () => {
+                    this.router.navigate(['/dashboard']);
+                },
+                error: (error: unknown) => {
+                    console.error('Error saving budget setup', error);
+                    this.errorMessage.set(SAVE_FAILED_MESSAGE);
+                },
             });
     }
 

@@ -53,6 +53,13 @@
             </section>
         }
 
+        @if (errorMessage()) {
+            <div hlmAlert variant="destructive" class="mt-8">
+                <hlm-icon hlmAlertIcon name="lucideAlertTriangle" />
+                <p hlmAlertDesc>{{ errorMessage() }}</p>
+            </div>
+        }
+
         <div
             class="mb-4 mt-16 flex w-full"
             [ngClass]="{
@@ -61,12 +68,14 @@
             }"
         >
             @if (currentSection() > 0) {
-                <button (click)="goBack()" hlmBtn>Back</button>
+                <button (click)="goBack()" [disabled]="isSaving()" hlmBtn>
+                    Back
+                </button>
             }
 
             <button
                 (click)="onNextClick()"
-                [disabled]="!isNextEnabled()"
+                [disabled]="!isNextEnabled() || isSaving()"
                 hlmBtn
             >
                 {{ currentSection() === 2 ? 'Finish' : 'Next' }}

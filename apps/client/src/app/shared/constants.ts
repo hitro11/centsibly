@@ -14,4 +14,5 @@ export const CHART_COLORS = [
 
 export const CHART_COLOR_SURPLUS = '#98FF98';
 export const CHART_COLOR_SPENT = '#00ADEF';
+export const CHART_COLOR_LOW_BUDGET = '#FACC15';
 export const CHART_COLOR_OVER_BUDGET = '#EF4444';

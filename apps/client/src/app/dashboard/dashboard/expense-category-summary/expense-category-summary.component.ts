@@ -3,6 +3,7 @@ import { Component, computed, input } from '@angular/core';
 import { Currency } from 'utils/schemas/schemas';
 import { toTitleCase } from '../../../shared/utils';
 import {
+    CHART_COLOR_LOW_BUDGET,
     CHART_COLOR_OVER_BUDGET,
     CHART_COLOR_SPENT,
 } from '../../../shared/constants';
@@ -32,7 +33,16 @@ export class ExpenseCategorySummaryComponent {
             : 0;
     });
 
-    barColor = computed(() =>
-        this.isOverBudget() ? CHART_COLOR_OVER_BUDGET : CHART_COLOR_SPENT
-    );
+    /** less than 25% of the budget remains */
+    isRunningLow = computed(() => {
+        const { spent, budgeted } = this.category();
+        return budgeted !== null && budgeted - (spent ?? 0) < budgeted * 0.25;
+    });
+
+    barColor = computed(() => {
+        if (this.isOverBudget()) {
+            return CHART_COLOR_OVER_BUDGET;
+        }
+        return this.isRunningLow() ? CHART_COLOR_LOW_BUDGET : CHART_COLOR_SPENT;
+    });
 }

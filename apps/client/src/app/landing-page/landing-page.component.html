@@ -1,1 +1,81 @@
-<h1 class="text-5xl">Landing Page!</h1>
+<div class="mx-auto max-w-5xl">
+    <section class="py-12 text-center">
+        <h1 class="text-5xl font-bold lg:text-6xl">Make every cent count</h1>
+        <p class="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
+            Plan your monthly budget, track your spending and see where your
+            money goes.
+        </p>
+        <a hlmBtn size="lg" routerLink="/auth" class="mt-8">Get Started</a>
+
+        <picture>
+            <!-- below Tailwind's md breakpoint (768px) -->
+            <source
+                media="(max-width: 767px)"
+                srcset="./img/dashboard-screenshot-mobile.png"
+                width="570"
+                height="890"
+            />
+            <img
+                src="./img/dashboard-screenshot.png"
+                alt="Centsibly dashboard showing budgets by expense category"
+                width="1137"
+                height="1056"
+                class="mx-auto mt-12 h-auto w-full max-w-3xl rounded-lg border shadow-lg"
+            />
+        </picture>
+    </section>
+
+    <section class="grid gap-4 border-t py-12 md:grid-cols-3">
+        @for (feature of features; track feature.title) {
+            <div class="rounded-lg border p-6 text-center">
+                <h2 class="text-2xl font-semibold">{{ feature.title }}</h2>
+                <p class="mt-3 text-muted-foreground">
+                    {{ feature.description }}
+                </p>
+            </div>
+        }
+    </section>
+
+    <section class="border-t py-12 text-center">
+        <h2 class="text-3xl">How it works</h2>
+        <ol class="mt-8 grid gap-6 md:grid-cols-3">
+            @for (step of steps; track step) {
+                <li>
+                    <span
+                        class="mx-auto flex size-10 items-center justify-center rounded-full border text-lg"
+                        aria-hidden="true"
+                        >{{ $index + 1 }}</span
+                    >
+                    <p class="mt-3 text-lg">{{ step }}</p>
+                </li>
+            }
+        </ol>
+    </section>
+
+    <section class="border-t py-12 text-center">
+        <h2 class="text-3xl">Ready to take control?</h2>
+        <a hlmBtn size="lg" routerLink="/auth" class="mt-6">Get Started</a>
+    </section>
+
+    <footer
+        class="flex flex-wrap justify-between gap-4 border-t py-6 text-sm text-muted-foreground"
+    >
+        <span>© {{ currentYear }} Centsibly</span>
+        <div class="flex gap-4">
+            <a
+                class="hover:underline"
+                href="https://github.com/hitro11/centsibly"
+                target="_blank"
+                rel="noopener"
+                >GitHub</a
+            >
+            <a
+                class="hover:underline"
+                href="https://github.com/hitro11/centsibly/blob/main/LICENSE"
+                target="_blank"
+                rel="noopener"
+                >License</a
+            >
+        </div>
+    </footer>
+</div>

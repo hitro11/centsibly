@@ -36,16 +36,10 @@
                     </h1>
 
                     <div
-                        class="mt-4 flex flex-row flex-wrap justify-center gap-4 lg:mt-4"
+                        class="mt-6 flex flex-row flex-wrap justify-center gap-4 lg:mt-4"
                     >
                         @for (expense of expenses$ | async; track $index) {
-                            <div
-                                [ngClass]="{
-                                    'mt-4': $index > 0,
-                                    'mt-6': $index === 0,
-                                }"
-                                class="w-full md:w-[50%] lg:w-[25%]"
-                            >
+                            <div class="mt-4 w-full md:w-[50%] lg:w-[25%]">
                                 <app-expense-category-summary
                                     [expense]="expense"
                                 ></app-expense-category-summary>

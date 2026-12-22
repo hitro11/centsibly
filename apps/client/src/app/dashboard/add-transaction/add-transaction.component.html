@@ -53,7 +53,7 @@
                 @let category = this.form.controls['category'];
                 @if (category.errors?.['zodError'] && category.touched) {
                     <hlm-field-error>{{
-                        this.form.get('type')?.errors?.['zodError']
+                        this.form.get('category')?.errors?.['zodError']
                     }}</hlm-field-error>
                 }
             </div>

@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
+    ChangeDetectionStrategy,
     AfterViewInit,
     ChangeDetectorRef,
     Component,
@@ -22,37 +23,28 @@ import {
     ValidatorFn,
     Validators,
 } from '@angular/forms';
-import { HlmFormFieldModule } from '@spartan-ng/ui-formfield-helm';
-import { HlmInputDirective } from '@spartan-ng/ui-input-helm';
-import { BrnSelectImports } from '@spartan-ng/ui-select-brain';
-import { HlmSelectImports } from '@spartan-ng/ui-select-helm';
-import { HlmIconComponent } from '@spartan-ng/ui-icon-helm';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { NgIcon } from '@ng-icons/core';
 import { provideIcons } from '@ng-icons/core';
 import {
     lucideTrash2,
     lucidePlusCircle,
     lucideAlertTriangle,
 } from '@ng-icons/lucide';
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { deepCopy } from '../../shared/utils';
 import {
     AMOUNT_REGEX,
     MAX_NUMBER_VALUE,
     STRING_REGEX,
 } from '@centsibly/utils/constants';
-import {
-    HlmCardContentDirective,
-    HlmCardDescriptionDirective,
-    HlmCardDirective,
-} from '@spartan-ng/ui-card-helm';
+import { HlmCardImports } from '@spartan-ng/helm/card';
 import { ThemeService } from '../../shared/services/theme.service';
 import { AccountInfo, Expense } from '@centsibly/utils/schemas';
-import {
-    HlmAlertDirective,
-    HlmAlertDescriptionDirective,
-    HlmAlertIconDirective,
-    HlmAlertTitleDirective,
-} from '@spartan-ng/ui-alert-helm';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
 import { BudgetService } from '../services/budget/budget.service';
 import { Router } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
@@ -60,24 +52,19 @@ import { LocalStorageService } from '../../shared/services/local-storage.service
 import { DeepPartialWithNull } from '../../shared/types';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-setup-expenses',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         CommonModule,
-        HlmFormFieldModule,
-        HlmInputDirective,
-        BrnSelectImports,
+        HlmFieldImports,
+        HlmLabel,
+        HlmInput,
         HlmSelectImports,
-        HlmIconComponent,
-        HlmButtonDirective,
-        HlmCardContentDirective,
-        HlmCardDescriptionDirective,
-        HlmCardDirective,
-        HlmAlertDirective,
-        HlmAlertDescriptionDirective,
-        HlmAlertIconDirective,
-        HlmAlertTitleDirective,
+        NgIcon,
+        HlmButton,
+        HlmCardImports,
+        HlmAlertImports,
     ],
     providers: [
         provideIcons({ lucideTrash2, lucidePlusCircle, lucideAlertTriangle }),

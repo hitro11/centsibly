@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
+import { HlmButton } from '@spartan-ng/helm/button';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-landing-page',
-    standalone: true,
-    imports: [RouterLink, HlmButtonDirective],
+    imports: [RouterLink, HlmButton],
     templateUrl: './landing-page.component.html',
     styleUrl: './landing-page.component.scss',
 })

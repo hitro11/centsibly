@@ -1,6 +1,6 @@
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { inject, Injectable, RendererFactory2, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { inject, Injectable, RendererFactory2, signal, DOCUMENT } from '@angular/core';
 
 type Theme = 'dark' | 'light';
 

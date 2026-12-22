@@ -1,4 +1,5 @@
 import {
+    ChangeDetectionStrategy,
     AfterViewChecked,
     Component,
     effect,
@@ -18,39 +19,25 @@ import {
     toTitleCase,
 } from '../../shared/utils';
 import { ThemeService } from '../../shared/services/theme.service';
-import { HlmIconComponent } from '@spartan-ng/ui-icon-helm';
+import { NgIcon } from '@ng-icons/core';
 import { provideIcons } from '@ng-icons/core';
 import {
     lucideAlertTriangle,
     lucidePlus,
     lucidePlusCircle,
 } from '@ng-icons/lucide';
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
-import {
-    HlmDialogComponent,
-    HlmDialogContentComponent,
-    HlmDialogFooterComponent,
-    HlmDialogHeaderComponent,
-} from '@spartan-ng/ui-dialog-helm';
-import {
-    BrnDialogContentDirective,
-    BrnDialogTriggerDirective,
-} from '@spartan-ng/ui-dialog-brain';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { AddTransactionComponent } from '../add-transaction/add-transaction.component';
 import { Budget, Transaction } from 'utils/schemas/schemas';
 import { dateToReadableText, getCurrentYearMonth } from 'utils/utils/utils';
 import { CHART_COLOR_SURPLUS } from '../../shared/constants';
 import { ExpenseCategorySummaryComponent } from './expense-category-summary/expense-category-summary.component';
-import {
-    HlmAlertTitleDirective,
-    HlmAlertDescriptionDirective,
-    HlmAlertDirective,
-    HlmAlertIconDirective,
-} from '@spartan-ng/ui-alert-helm';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
 import { Router, RouterModule } from '@angular/router';
 import { TransactionsListComponent } from './transactions-list/transactions-list.component';
 import { TransactionService } from '../services/transaction.service';
-import { HlmSpinnerComponent } from '@spartan-ng/ui-spinner-helm';
+import { HlmSpinner } from '@spartan-ng/helm/spinner';
 import { ChartService } from '../../charts/chart.service';
 import { UserService } from '../../setup-account-container/services/user.service';
 import {
@@ -70,31 +57,20 @@ import { AsyncPipe, CurrencyPipe } from '@angular/common';
 import { BudgetOverview, buildBudgetOverview } from './budget-overview';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-dashboard',
-    standalone: true,
     imports: [
-        HlmButtonDirective,
-        HlmIconComponent,
         AddTransactionComponent,
-        HlmDialogComponent,
-        HlmDialogContentComponent,
-        HlmDialogHeaderComponent,
-        HlmDialogFooterComponent,
-        BrnDialogContentDirective,
-        BrnDialogTriggerDirective,
         ExpenseCategorySummaryComponent,
-        HlmAlertDescriptionDirective,
-        HlmAlertDirective,
-        HlmAlertIconDirective,
         RouterModule,
         TransactionsListComponent,
-        HlmSpinnerComponent,
         AsyncPipe,
         CurrencyPipe,
-        HlmAlertDirective,
-        HlmAlertDescriptionDirective,
-        HlmAlertIconDirective,
-        HlmAlertTitleDirective,
+        NgIcon,
+        HlmButton,
+        HlmDialogImports,
+        HlmAlertImports,
+        HlmSpinner,
     ],
     providers: [
         provideIcons({ lucidePlus, lucidePlusCircle, lucideAlertTriangle }),

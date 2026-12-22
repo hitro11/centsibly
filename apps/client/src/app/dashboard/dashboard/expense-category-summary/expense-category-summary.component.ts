@@ -1,5 +1,10 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    input,
+} from '@angular/core';
 import { Currency } from 'utils/schemas/schemas';
 import { toTitleCase } from '../../../shared/utils';
 import {
@@ -10,8 +15,8 @@ import {
 import { CategoryRow } from '../budget-overview';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-expense-category-summary',
-    standalone: true,
     imports: [CurrencyPipe],
     templateUrl: './expense-category-summary.component.html',
 })

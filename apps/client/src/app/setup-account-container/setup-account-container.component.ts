@@ -1,28 +1,28 @@
 import { CURRENCIES } from '@centsibly/utils/constants';
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    inject,
+    OnInit,
+    signal,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { HlmFormFieldModule } from '@spartan-ng/ui-formfield-helm';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmLabel } from '@spartan-ng/helm/label';
 import { AuthenticationService } from '../auth/services/authentication.service';
 import { Router } from '@angular/router';
 import { SetupIncomeComponent } from './setup-income/setup-income.component';
 import { SetupExpensesComponent } from './setup-expenses/setup-expenses.component';
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
+import { HlmButton } from '@spartan-ng/helm/button';
 import { AccountInfo, AccountInfoSchema } from 'utils/schemas/schemas';
 import { BudgetService } from './services/budget/budget.service';
 import { DeepPartialWithNull } from '../shared/types';
 import { LocalStorageService } from '../shared/services/local-storage.service';
-import {
-    HlmCardContentDirective,
-    HlmCardDescriptionDirective,
-    HlmCardDirective,
-} from '@spartan-ng/ui-card-helm';
-import {
-    HlmAlertDescriptionDirective,
-    HlmAlertDirective,
-    HlmAlertIconDirective,
-} from '@spartan-ng/ui-alert-helm';
-import { HlmIconComponent, provideIcons } from '@spartan-ng/ui-icon-helm';
+import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideAlertTriangle } from '@ng-icons/lucide';
 import { defer, finalize } from 'rxjs';
 
@@ -30,22 +30,19 @@ const INVALID_DATA_MESSAGE = 'Please check your entries and try again.';
 const SAVE_FAILED_MESSAGE = "Couldn't save your budget. Please try again.";
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-setup-account-container',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         CommonModule,
-        HlmFormFieldModule,
         SetupIncomeComponent,
         SetupExpensesComponent,
-        HlmButtonDirective,
-        HlmCardDirective,
-        HlmCardContentDirective,
-        HlmCardDescriptionDirective,
-        HlmAlertDirective,
-        HlmAlertDescriptionDirective,
-        HlmAlertIconDirective,
-        HlmIconComponent,
+        HlmFieldImports,
+        HlmLabel,
+        HlmButton,
+        HlmCardImports,
+        HlmAlertImports,
+        NgIcon,
     ],
     providers: [provideIcons({ lucideAlertTriangle })],
     templateUrl: './setup-account-container.component.html',

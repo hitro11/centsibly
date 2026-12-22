@@ -2,55 +2,64 @@
     <h2 class="mt-8 text-center text-2xl">Add Transaction</h2>
 
     <form class="mt-12" [formGroup]="form">
-        <hlm-form-field class="mt-8">
+        <div hlmField class="mt-8">
             <div class="mb-2">
                 <label for="type" class="" hlmLabel>Type</label>
             </div>
-            <brn-select id="type" class="w-full" formControlName="type">
-                <hlm-select-trigger class="w-full">
+            <hlm-select
+                class="w-full"
+                formControlName="type"
+                [itemToString]="toTitleCase"
+            >
+                <hlm-select-trigger class="w-full" buttonId="type">
                     <hlm-select-value />
                 </hlm-select-trigger>
-                <hlm-select-content class="w-full">
-                    <hlm-option value="expense">Expense</hlm-option>
-                    <hlm-option value="income">Income</hlm-option>
+                <hlm-select-content *hlmSelectPortal>
+                    <hlm-select-group>
+                        <hlm-select-item value="expense"
+                            >Expense</hlm-select-item
+                        >
+                        <hlm-select-item value="income">Income</hlm-select-item>
+                    </hlm-select-group>
                 </hlm-select-content>
-            </brn-select>
-        </hlm-form-field>
+            </hlm-select>
+        </div>
 
-        <hlm-form-field class="mt-8">
+        <div hlmField class="mt-8">
             <div class="mb-2">
                 <label for="category" class="" hlmLabel>Category</label>
             </div>
-            <brn-select
+            <hlm-select
                 formControlName="category"
-                id="category"
-                placeholder=""
+                [itemToString]="toTitleCase"
                 class="w-full"
                 (focusout)="onFormFieldBlur('category')"
             >
-                <hlm-select-trigger class="w-full">
+                <hlm-select-trigger class="w-full" buttonId="category">
                     <hlm-select-value />
                 </hlm-select-trigger>
-                <hlm-select-content class="w-full">
-                    @for (expense of expenses(); track expense.name) {
-                        <hlm-option [value]="expense.name">{{
-                            toTitleCase(expense.name)
-                        }}</hlm-option>
-                    }
+                <hlm-select-content *hlmSelectPortal>
+                    <hlm-select-group>
+                        @for (expense of expenses(); track expense.name) {
+                            <hlm-select-item [value]="expense.name">{{
+                                toTitleCase(expense.name)
+                            }}</hlm-select-item>
+                        }
+                    </hlm-select-group>
                 </hlm-select-content>
-            </brn-select>
+            </hlm-select>
 
             <div class="w-full">
                 @let category = this.form.controls['category'];
                 @if (category.errors?.['zodError'] && category.touched) {
-                    <hlm-error>{{
-                        this.form.get('type')?.errors?.['zodError']
-                    }}</hlm-error>
+                    <hlm-field-error>{{
+                        this.form.get('category')?.errors?.['zodError']
+                    }}</hlm-field-error>
                 }
             </div>
-        </hlm-form-field>
+        </div>
 
-        <hlm-form-field class="mt-8">
+        <div hlmField class="mt-8">
             <div class="mb-2">
                 <label for="amount" class="w-full" hlmLabel>Amount</label>
             </div>
@@ -67,12 +76,12 @@
             <div class="w-full">
                 @let amount = this.form.controls['amount'];
                 @if (amount?.errors?.['zodError'] && amount.touched) {
-                    <hlm-error>{{
+                    <hlm-field-error>{{
                         this.form.get('amount')?.errors?.['zodError']
-                    }}</hlm-error>
+                    }}</hlm-field-error>
                 }
             </div>
-        </hlm-form-field>
+        </div>
 
         <div class="flex flex-row justify-center">
             <button
@@ -92,13 +101,13 @@
 
     @if (submissionStatus() === 'submitted') {
         <div hlmAlert class="mt-6 border-green-600 p-1">
-            <p hlmAlertDesc class="">Transaction Submitted!</p>
+            <p hlmAlertDescription class="">Transaction Submitted!</p>
         </div>
     }
 
     @if (submissionStatus() === 'submittedWithError') {
         <div hlmAlert class="mt-6 border-red-600 p-1 px-2">
-            <p hlmAlertDesc class="">Error: {{ submissionError }}</p>
+            <p hlmAlertDescription class="">Error: {{ submissionError }}</p>
         </div>
     }
 </div>

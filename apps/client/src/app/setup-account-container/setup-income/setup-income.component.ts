@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
 import {
+    ChangeDetectionStrategy,
     AfterViewChecked,
     ChangeDetectorRef,
     Component,
@@ -12,13 +12,13 @@ import {
     SimpleChanges,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { HlmFormFieldModule } from '@spartan-ng/ui-formfield-helm';
-import { HlmInputDirective } from '@spartan-ng/ui-input-helm';
-import { BrnSelectImports } from '@spartan-ng/ui-select-brain';
-import { HlmSelectImports } from '@spartan-ng/ui-select-helm';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { REQUIRED_ERROR_MESSAGE } from '../../shared/constants';
 
-import { HlmIconComponent, provideIcons } from '@spartan-ng/ui-icon-helm';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideDollarSign, lucideInfo } from '@ng-icons/lucide';
 import {
     MAX_NUMBER_VALUE,
@@ -27,31 +27,22 @@ import {
 } from '@centsibly/utils/constants';
 import { AccountInfo } from 'utils/schemas/schemas';
 import { BudgetService } from '../services/budget/budget.service';
-import {
-    BrnPopoverComponent,
-    BrnPopoverContentDirective,
-    BrnPopoverTriggerDirective,
-} from '@spartan-ng/ui-popover-brain';
-import { HlmPopoverContentDirective } from '@spartan-ng/ui-popover-helm';
+import { HlmPopoverImports } from '@spartan-ng/helm/popover';
 import { filter, Subject, takeUntil } from 'rxjs';
 import { LocalStorageService } from '../../shared/services/local-storage.service';
 import { DeepPartialWithNull } from '../../shared/types';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-setup-income',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
-        CommonModule,
-        HlmFormFieldModule,
-        HlmInputDirective,
-        BrnSelectImports,
+        HlmFieldImports,
+        HlmLabel,
+        HlmInput,
         HlmSelectImports,
-        BrnPopoverComponent,
-        BrnPopoverContentDirective,
-        BrnPopoverTriggerDirective,
-        HlmPopoverContentDirective,
-        HlmIconComponent,
+        NgIcon,
+        HlmPopoverImports,
     ],
     providers: [provideIcons({ lucideDollarSign, lucideInfo })],
     templateUrl: './setup-income.component.html',
@@ -80,6 +71,8 @@ export class SetupIncomeComponent implements OnInit, OnChanges, OnDestroy {
     localStorageService = inject(LocalStorageService);
     changeDetectorRef = inject(ChangeDetectorRef);
     CURRENCIES = CURRENCIES;
+    currencyLabel = (value: string) =>
+        CURRENCIES.find((currency) => currency.value === value)?.label ?? value;
     REQUIRED_ERROR_MESSAGE = REQUIRED_ERROR_MESSAGE;
     INCOME_FORM_NAME = this.budgetService.INCOME_FORM_NAME;
 

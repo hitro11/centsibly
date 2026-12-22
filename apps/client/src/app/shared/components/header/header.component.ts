@@ -1,22 +1,20 @@
 import { AuthenticationService } from '../../../auth/services/authentication.service';
-import { Component, inject, Signal } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    inject,
+    Signal,
+} from '@angular/core';
 import { ThemeService } from '../../services/theme.service';
 import { HeaderProfileDropdownComponent } from './header-profile-dropdown/header-profile-dropdown.component';
 import { Router, RouterLink } from '@angular/router';
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
-import { HlmIconComponent, provideIcons } from '@spartan-ng/ui-icon-helm';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideMoon, lucideSun } from '@ng-icons/lucide';
-import { HlmMenuModule } from '@spartan-ng/ui-menu-helm';
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-header',
-    standalone: true,
-    imports: [
-        HeaderProfileDropdownComponent,
-        HlmButtonDirective,
-        HlmIconComponent,
-        HlmMenuModule,
-        RouterLink,
-    ],
+    imports: [HeaderProfileDropdownComponent, HlmButton, NgIcon, RouterLink],
     providers: [provideIcons({ lucideMoon, lucideSun })],
     templateUrl: './header.component.html',
     styleUrl: './header.component.scss',

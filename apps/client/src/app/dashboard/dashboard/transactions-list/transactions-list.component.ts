@@ -1,5 +1,6 @@
 import { TransactionService } from './../../services/transaction.service';
 import {
+    ChangeDetectionStrategy,
     Component,
     inject,
     Input,
@@ -7,26 +8,14 @@ import {
     OnChanges,
     SimpleChanges,
 } from '@angular/core';
-import {
-    HlmCaptionComponent,
-    HlmTableComponent,
-    HlmTdComponent,
-    HlmThComponent,
-    HlmTrowComponent,
-} from '@spartan-ng/ui-table-helm';
+import { HlmTableImports } from '@spartan-ng/helm/table';
 import { Transaction } from 'utils/schemas/schemas';
 import { toTitleCase } from '../../../shared/utils';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-transactions-list',
-    standalone: true,
-    imports: [
-        HlmCaptionComponent,
-        HlmTableComponent,
-        HlmTdComponent,
-        HlmThComponent,
-        HlmTrowComponent,
-    ],
+    imports: [HlmTableImports],
     templateUrl: './transactions-list.component.html',
     styleUrl: './transactions-list.component.scss',
 })

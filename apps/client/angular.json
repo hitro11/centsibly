@@ -30,7 +30,7 @@
                             },
                             "src/_redirects"
                         ],
-                        "styles": ["src/styles.scss"],
+                        "styles": ["src/styles.css"],
                         "scripts": []
                     },
                     "configurations": {
@@ -45,7 +45,7 @@
                                 {
                                     "type": "initial",
                                     "maximumWarning": "500kB",
-                                    "maximumError": "1.2MB"
+                                    "maximumError": "1.3MB"
                                 },
                                 {
                                     "type": "anyComponentStyle",
@@ -97,7 +97,7 @@
                                 "input": "public"
                             }
                         ],
-                        "styles": ["src/styles.scss"],
+                        "styles": ["src/styles.css"],
                         "scripts": []
                     }
                 }
@@ -109,5 +109,31 @@
         "cache": {
             "enabled": false
         }
+    },
+    "schematics": {
+      "@schematics/angular:component": {
+        "type": "component"
+      },
+      "@schematics/angular:directive": {
+        "type": "directive"
+      },
+      "@schematics/angular:service": {
+        "type": "service"
+      },
+      "@schematics/angular:guard": {
+        "typeSeparator": "."
+      },
+      "@schematics/angular:interceptor": {
+        "typeSeparator": "."
+      },
+      "@schematics/angular:module": {
+        "typeSeparator": "."
+      },
+      "@schematics/angular:pipe": {
+        "typeSeparator": "."
+      },
+      "@schematics/angular:resolver": {
+        "typeSeparator": "."
+      }
     }
 }

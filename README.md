@@ -15,7 +15,7 @@ Follow these instructions to set up Centsibly on your local machine for developm
 
 ### Prerequisites
 Make sure you have the following installed on your machine:
-- Node.js (version 16 or higher)
+- Node.js (22.22.3+, 24.15+ or 26+)
 - Angular CLI (version 15 or higher)
 - Git
 - pnpm

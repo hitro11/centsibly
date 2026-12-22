@@ -144,7 +144,8 @@ supertokens.init({
 const app: Express = express();
 
 // database
-await connectToDBclient();
+// Don't crash on startup if the DB is unavailable; database() retries per request.
+await connectToDBclient().catch(() => undefined);
 
 // Middleware
 app.use(

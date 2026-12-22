@@ -28,11 +28,9 @@
                     class="mt-1"
                     (click)="themeService.toggleTheme()"
                 >
-                    <hlm-icon
-                        size="sm"
-                        name="{{
-                            theme() === 'dark' ? 'lucideMoon' : 'lucideSun'
-                        }}"
+                    <ng-icon
+                        size="1rem"
+                        [name]="theme() === 'dark' ? 'lucideMoon' : 'lucideSun'"
                         class="scale-150"
                     />
                 </button>

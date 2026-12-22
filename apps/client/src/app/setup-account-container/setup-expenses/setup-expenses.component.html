@@ -5,13 +5,9 @@
                 expensesFormControlArray.errors?.['expensesGreaterThanIncome']
             ) {
                 <div hlmAlert variant="destructive">
-                    <hlm-icon
-                        class="mt-1"
-                        hlmAlertIcon
-                        name="lucideAlertTriangle"
-                    />
+                    <ng-icon name="lucideAlertTriangle" />
                     <!-- <h4 hlmAlertTitle>Unexpected Error</h4> -->
-                    <p hlmAlertDesc>
+                    <p hlmAlertDescription>
                         Total expenses cannot be greater than your income
                     </p>
                 </div>
@@ -25,8 +21,7 @@
         >
             Remaining:
             {{
-                remainingIncome
-                    | currency: currency : 'symbol-narrow' : '1.0-2'
+                remainingIncome | currency: currency : 'symbol-narrow' : '1.0-2'
             }}
             of
             {{ income | currency: currency : 'symbol-narrow' : '1.0-2' }}
@@ -36,11 +31,11 @@
             @for (expense of expensesFormControlArray.controls; track expense) {
                 <section class="mb-8 p-6" hlmCard>
                     <div
-                        cardContent
+                        hlmCardContent
                         class="flex flex-col justify-between"
                         [formGroupName]="$index"
                     >
-                        <hlm-form-field class="">
+                        <div hlmField class="">
                             <label class="block" hlmLabel
                                 >Name
                                 <input
@@ -53,22 +48,26 @@
 
                             @let nameFormControl = expense?.get('name');
                             @if (nameFormControl?.errors?.['pattern']) {
-                                <hlm-error>Invalid characters</hlm-error>
+                                <hlm-field-error
+                                    >Invalid characters</hlm-field-error
+                                >
                             }
                             @if (nameFormControl?.errors?.['maxlength']) {
-                                <hlm-error
+                                <hlm-field-error
                                     >Name cannot be greater than
                                     {{ maxCharacterLimit }} characters
-                                </hlm-error>
+                                </hlm-field-error>
                             }
                             <!-- @if (nameFormControl?.errors?.['required']) {
-                                <hlm-error>Cannot be empty </hlm-error>
+                                <hlm-field-error>Cannot be empty </hlm-field-error>
                             } -->
                             @if (nameFormControl?.errors?.['duplicateName']) {
-                                <hlm-error>Duplicate name</hlm-error>
+                                <hlm-field-error
+                                    >Duplicate name</hlm-field-error
+                                >
                             }
-                        </hlm-form-field>
-                        <hlm-form-field class="mt-4">
+                        </div>
+                        <div hlmField class="mt-4">
                             <label class="block" hlmLabel
                                 >Amount
                                 <input
@@ -82,17 +81,21 @@
 
                             @let amountFormControl = expense?.get('amount');
                             @if (amountFormControl?.errors?.['pattern']) {
-                                <hlm-error>Not a valid number</hlm-error>
+                                <hlm-field-error
+                                    >Not a valid number</hlm-field-error
+                                >
                             } @else if (amountFormControl?.errors?.['min']) {
-                                <hlm-error
-                                    >Expense cannot be less than 0</hlm-error
+                                <hlm-field-error
+                                    >Expense cannot be less than
+                                    0</hlm-field-error
                                 >
                             } @else if (amountFormControl?.errors?.['max']) {
-                                <hlm-error
-                                    >Expense exceeded maximum value</hlm-error
+                                <hlm-field-error
+                                    >Expense exceeded maximum
+                                    value</hlm-field-error
                                 >
                             }
-                        </hlm-form-field>
+                        </div>
 
                         <div class="mt-8 flex justify-center gap-6">
                             @if ($index !== 0) {
@@ -101,9 +104,9 @@
                                     title="Delete expense"
                                     (click)="deleteExpense($index)"
                                 >
-                                    <hlm-icon
+                                    <ng-icon
                                         class="delete"
-                                        size="lg"
+                                        size="2rem"
                                         name="lucideTrash2"
                                     />
                                 </button>
@@ -119,12 +122,12 @@
                     title="Add expense"
                     (click)="addExpense()"
                 >
-                    <hlm-icon
+                    <ng-icon
                         [ngClass]="{
                             add: theme() === 'light',
                             'add-dark': theme() === 'dark',
                         }"
-                        size="lg"
+                        size="2rem"
                         name="lucidePlusCircle"
                     />
                 </button>

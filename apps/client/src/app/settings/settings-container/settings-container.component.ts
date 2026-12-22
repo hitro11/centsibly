@@ -7,17 +7,13 @@ import {
     signal,
     ViewChild,
 } from '@angular/core';
-import { BrnSeparatorComponent } from '@spartan-ng/ui-separator-brain';
-import { HlmSeparatorDirective } from '@spartan-ng/ui-separator-helm';
+import { HlmSeparator } from '@spartan-ng/helm/separator';
 import { SetupAccountContainerComponent } from '../../setup-account-container/setup-account-container.component';
 import { UserService } from '../../setup-account-container/services/user.service';
-import {
-    HlmCardDirective,
-    HlmCardTitleDirective,
-} from '@spartan-ng/ui-card-helm';
+import { HlmCardImports } from '@spartan-ng/helm/card';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { toast } from 'ngx-sonner';
+import { toast } from '@spartan-ng/brain/sonner';
 import { CURRENCIES } from 'utils/constants';
 import { AccountInfo, AccountInfoSchema } from 'utils/schemas/schemas';
 import { AuthenticationService } from '../../auth/services/authentication.service';
@@ -25,27 +21,26 @@ import { BudgetService } from '../../setup-account-container/services/budget/bud
 import { LocalStorageService } from '../../shared/services/local-storage.service';
 import { DeepPartialWithNull } from '../../shared/types';
 
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
-import { HlmFormFieldModule } from '@spartan-ng/ui-formfield-helm';
-import { HlmToasterComponent } from '@spartan-ng/ui-sonner-helm';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmToaster } from '@spartan-ng/helm/sonner';
 import { SetupExpensesComponent } from '../../setup-account-container/setup-expenses/setup-expenses.component';
 import { SetupIncomeComponent } from '../../setup-account-container/setup-income/setup-income.component';
 import { defer, finalize } from 'rxjs';
 @Component({
     selector: 'app-settings-container',
     imports: [
-        BrnSeparatorComponent,
-        HlmSeparatorDirective,
         SetupAccountContainerComponent,
-        HlmCardDirective,
         ReactiveFormsModule,
-        HlmFormFieldModule,
         SetupIncomeComponent,
         SetupExpensesComponent,
-        HlmButtonDirective,
-        HlmCardDirective,
-        HlmCardTitleDirective,
-        HlmToasterComponent,
+        HlmSeparator,
+        HlmCardImports,
+        HlmButton,
+        HlmFieldImports,
+        HlmLabel,
+        HlmToaster,
     ],
     templateUrl: './settings-container.component.html',
     styleUrl: './settings-container.component.scss',

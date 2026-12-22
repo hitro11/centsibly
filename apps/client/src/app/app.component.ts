@@ -10,7 +10,7 @@ import Session from 'supertokens-web-js/recipe/session';
 import { environment } from '../../environments/environment';
 import ThirdParty from 'supertokens-web-js/recipe/thirdparty';
 import EmailPassword from 'supertokens-web-js/recipe/emailpassword';
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
+import { HlmButton } from '@spartan-ng/helm/button';
 import EmailVerification from 'supertokens-web-js/recipe/emailverification';
 
 SuperTokens.init({
@@ -30,12 +30,7 @@ SuperTokens.init({
 
 @Component({
     selector: 'app-root',
-    imports: [
-        RouterOutlet,
-        HeaderComponent,
-        SidenavComponent,
-        HlmButtonDirective,
-    ],
+    imports: [RouterOutlet, HeaderComponent, SidenavComponent, HlmButton],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss',
 })

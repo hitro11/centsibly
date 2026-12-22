@@ -10,38 +10,34 @@ import {
     WritableSignal,
 } from '@angular/core';
 import { Expense } from 'utils/schemas/schemas';
-import { BrnSelectImports } from '@spartan-ng/ui-select-brain';
-import { HlmSelectImports } from '@spartan-ng/ui-select-helm';
+import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { toTitleCase } from '../../shared/utils';
-import { HlmInputDirective } from '@spartan-ng/ui-input-helm';
-import { HlmFormFieldModule } from '@spartan-ng/ui-formfield-helm';
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
+import { HlmInput } from '@spartan-ng/helm/input';
+import { HlmFieldImports } from '@spartan-ng/helm/field';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmButton } from '@spartan-ng/helm/button';
 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import {
-    HlmAlertDirective,
-    HlmAlertIconDirective,
-    HlmAlertTitleDirective,
-} from '@spartan-ng/ui-alert-helm';
+import { HlmAlertImports } from '@spartan-ng/helm/alert';
 import { zodValidator } from '../../shared/validators';
 import { TransactionSchema } from '@centsibly/utils/schemas';
 import { provideIcons } from '@ng-icons/core';
 import { lucideCheckCircle } from '@ng-icons/lucide';
 import { catchError, EMPTY, of, Subject, takeUntil, tap, timer } from 'rxjs';
-import { HlmSpinnerComponent } from '@spartan-ng/ui-spinner-helm';
+import { HlmSpinner } from '@spartan-ng/helm/spinner';
 
 @Component({
     selector: 'app-add-transaction',
     providers: [provideIcons({ lucideCheckCircle })],
     imports: [
-        BrnSelectImports,
-        HlmSelectImports,
-        HlmInputDirective,
-        HlmFormFieldModule,
-        HlmButtonDirective,
         ReactiveFormsModule,
-        HlmAlertDirective,
-        HlmSpinnerComponent,
+        HlmSelectImports,
+        HlmInput,
+        HlmFieldImports,
+        HlmLabel,
+        HlmButton,
+        HlmAlertImports,
+        HlmSpinner,
     ],
     templateUrl: './add-transaction.component.html',
     styleUrl: './add-transaction.component.scss',

@@ -10,29 +10,29 @@
                     type="button"
                     class="!hidden lg:!inline-flex"
                     hlmBtn
-                    brnDialogTrigger
+                    hlmDialogTrigger
                 >
-                    <hlm-icon size="sm" name="lucidePlus" class="mr-2" />
+                    <ng-icon size="1rem" name="lucidePlus" class="mr-2" />
                     Add transaction
                 </button>
 
                 <button
                     type="button"
                     title="Add a transaction"
-                    class="!fixed bottom-6 right-6 z-50 scale-[125%] shadow-lg dark:bg-gray-800 lg:!hidden"
+                    class="!fixed right-6 bottom-6 z-50 scale-[125%] shadow-lg lg:!hidden dark:bg-gray-800"
                     hlmBtn
-                    brnDialogTrigger
+                    hlmDialogTrigger
                     size="icon"
                     variant="outline"
                 >
-                    <hlm-icon size="xl" name="lucidePlus" />
+                    <ng-icon size="2rem" name="lucidePlus" />
                 </button>
             }
         </div>
 
         <hlm-dialog-content
-            *brnDialogContent="let ctx"
-            class="!w-[calc(100vw-2rem)]"
+            *hlmDialogPortal="let ctx"
+            class="!w-[calc(100vw-2rem)] !max-w-lg"
         >
             <hlm-dialog-header>
                 <app-add-transaction
@@ -49,13 +49,13 @@
         @if (budget$ | async; as budget) {
             @if (budget.status === 'loading') {
                 <div class="flex items-center justify-center">
-                    <hlm-spinner class="size-16" />
+                    <hlm-spinner class="text-[4rem]" />
                 </div>
             } @else if (budget.status === 'success' && budget.data) {
                 @if (overview$ | async; as overview) {
                     <div class="grid gap-4 sm:grid-cols-3">
-                        <div class="rounded-lg border border-border p-4">
-                            <h2 class="text-sm text-muted-foreground">
+                        <div class="border-border rounded-lg border p-4">
+                            <h2 class="text-muted-foreground text-sm">
                                 Income
                             </h2>
                             <p class="mt-1 text-3xl font-semibold">
@@ -68,8 +68,8 @@
                                 }}
                             </p>
                         </div>
-                        <div class="rounded-lg border border-border p-4">
-                            <h2 class="text-sm text-muted-foreground">Spent</h2>
+                        <div class="border-border rounded-lg border p-4">
+                            <h2 class="text-muted-foreground text-sm">Spent</h2>
                             <p class="mt-1 text-3xl font-semibold">
                                 {{
                                     overview.spent === null
@@ -82,8 +82,8 @@
                                 }}
                             </p>
                         </div>
-                        <div class="rounded-lg border border-border p-4">
-                            <h2 class="text-sm text-muted-foreground">
+                        <div class="border-border rounded-lg border p-4">
+                            <h2 class="text-muted-foreground text-sm">
                                 Remaining
                             </h2>
                             <p
@@ -107,7 +107,7 @@
 
                     <div class="mt-4 grid gap-4 lg:grid-cols-3">
                         <section
-                            class="rounded-lg border border-border p-4 lg:col-span-2"
+                            class="border-border rounded-lg border p-4 lg:col-span-2"
                         >
                             <h2 class="text-xl font-semibold">
                                 Expense categories
@@ -126,7 +126,7 @@
                             </ul>
                         </section>
 
-                        <section class="rounded-lg border border-border p-4">
+                        <section class="border-border rounded-lg border p-4">
                             <h2 class="text-xl font-semibold">Summary</h2>
                             <div class="mx-auto mt-4 max-w-sm">
                                 <canvas
@@ -139,13 +139,9 @@
                 }
             } @else if (budget.status === 'success' && !budget.data) {
                 <div hlmAlert class="">
-                    <hlm-icon
-                        hlmAlertIcon
-                        name="lucideAlertTriangle"
-                        class="mt-1.5"
-                    />
-                    <h4 class="mb-4 text-xl">Budget Not Found</h4>
-                    <span hlmAlertDesc class="text-md">
+                    <ng-icon name="lucideAlertTriangle" />
+                    <h4 hlmAlertTitle class="mb-4 text-xl">Budget Not Found</h4>
+                    <span hlmAlertDescription class="text-md">
                         There was no budget found for {{ monthasReadableText }}.
                         Please click
                         <a
@@ -158,13 +154,11 @@
                 </div>
             } @else if (budget.status === 'error') {
                 <div hlmAlert variant="destructive">
-                    <hlm-icon
-                        hlmAlertIcon
-                        class="mt-1"
-                        name="lucideAlertTriangle"
-                    />
-                    <h4 class="mb-4 text-xl">Error Loading Budget</h4>
-                    <p hlmAlertDesc class="text-md">
+                    <ng-icon name="lucideAlertTriangle" />
+                    <h4 hlmAlertTitle class="mb-4 text-xl">
+                        Error Loading Budget
+                    </h4>
+                    <p hlmAlertDescription class="text-md">
                         {{ budget.error }}
                     </p>
                 </div>
@@ -172,13 +166,13 @@
         }
     </div>
 
-    <section class="mt-4 rounded-lg border border-border p-4">
+    <section class="border-border mt-4 rounded-lg border p-4">
         <h2 class="text-xl font-semibold">Transactions</h2>
 
         @if (transactions$ | async; as transactions) {
             @if (transactions.status === 'loading') {
                 <div class="flex items-center justify-center">
-                    <hlm-spinner class="size-16" />
+                    <hlm-spinner class="text-[4rem]" />
                 </div>
             } @else if (transactions.status === 'success') {
                 @if (transactions.data?.length) {
@@ -195,13 +189,11 @@
                 }
             } @else if (transactions.status === 'error') {
                 <div hlmAlert variant="destructive" class="mt-4">
-                    <hlm-icon
-                        hlmAlertIcon
-                        class="mt-1"
-                        name="lucideAlertTriangle"
-                    />
-                    <h4 class="mb-4 text-xl">Error Loading Transactions</h4>
-                    <p hlmAlertDesc class="text-md">
+                    <ng-icon name="lucideAlertTriangle" />
+                    <h4 hlmAlertTitle class="mb-4 text-xl">
+                        Error Loading Transactions
+                    </h4>
+                    <p hlmAlertDescription class="text-md">
                         {{ transactions.error }}
                     </p>
                 </div>

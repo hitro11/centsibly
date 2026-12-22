@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
+import { HlmButton } from '@spartan-ng/helm/button';
 
 @Component({
     selector: 'app-landing-page',
-    imports: [RouterLink, HlmButtonDirective],
+    imports: [RouterLink, HlmButton],
     templateUrl: './landing-page.component.html',
     styleUrl: './landing-page.component.scss',
 })

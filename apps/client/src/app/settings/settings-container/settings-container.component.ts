@@ -24,7 +24,7 @@ import { AuthenticationService } from '../../auth/services/authentication.servic
 import { BudgetService } from '../../setup-account-container/services/budget/budget.service';
 import { LocalStorageService } from '../../shared/services/local-storage.service';
 import { DeepPartialWithNull } from '../../shared/types';
-import { CommonModule } from '@angular/common';
+
 import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
 import { HlmFormFieldModule } from '@spartan-ng/ui-formfield-helm';
 import { HlmToasterComponent } from '@spartan-ng/ui-sonner-helm';
@@ -39,7 +39,6 @@ import { defer, finalize } from 'rxjs';
         SetupAccountContainerComponent,
         HlmCardDirective,
         ReactiveFormsModule,
-        CommonModule,
         HlmFormFieldModule,
         SetupIncomeComponent,
         SetupExpensesComponent,

@@ -1,4 +1,6 @@
-<label *ngIf="label">{{ label }}</label>
+@if (label) {
+    <label>{{ label }}</label>
+}
 <input
     type="text"
     [value]="value"
@@ -10,6 +12,8 @@
     class="form-control"
     [class.is-invalid]="errorMessage"
 />
-<div *ngIf="errorMessage" class="invalid-feedback">
-    {{ errorMessage }}
-</div>
+@if (errorMessage) {
+    <div class="invalid-feedback">
+        {{ errorMessage }}
+    </div>
+}

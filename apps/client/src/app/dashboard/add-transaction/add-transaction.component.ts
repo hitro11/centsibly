@@ -16,7 +16,7 @@ import { toTitleCase } from '../../shared/utils';
 import { HlmInputDirective } from '@spartan-ng/ui-input-helm';
 import { HlmFormFieldModule } from '@spartan-ng/ui-formfield-helm';
 import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
-import { CommonModule } from '@angular/common';
+
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
     HlmAlertDirective,
@@ -40,7 +40,6 @@ import { HlmSpinnerComponent } from '@spartan-ng/ui-spinner-helm';
         HlmFormFieldModule,
         HlmButtonDirective,
         ReactiveFormsModule,
-        CommonModule,
         HlmAlertDirective,
         HlmSpinnerComponent,
     ],

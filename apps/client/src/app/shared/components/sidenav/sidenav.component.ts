@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, computed, effect, inject, OnInit } from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from '../header/header.component';
@@ -13,7 +12,6 @@ import { AuthenticationService } from '../../../auth/services/authentication.ser
     imports: [
         RouterOutlet,
         HeaderComponent,
-        CommonModule,
         RouterModule,
         SidenavMenuItemComponent,
         SidenavCommunityItemComponent,

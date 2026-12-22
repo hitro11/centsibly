@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/components/header/header.component';
 import { ThemeService } from './shared/services/theme.service';
-import { CommonModule } from '@angular/common';
+
 import { AuthenticationService } from './auth/services/authentication.service';
 import { SidenavComponent } from './shared/components/sidenav/sidenav.component';
 import SuperTokens from 'supertokens-web-js';
@@ -32,7 +32,6 @@ SuperTokens.init({
     selector: 'app-root',
     imports: [
         RouterOutlet,
-        CommonModule,
         HeaderComponent,
         SidenavComponent,
         HlmButtonDirective,

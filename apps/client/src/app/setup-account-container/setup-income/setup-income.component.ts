@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
     AfterViewChecked,
     ChangeDetectorRef,
@@ -41,7 +40,6 @@ import { DeepPartialWithNull } from '../../shared/types';
     selector: 'app-setup-income',
     imports: [
         ReactiveFormsModule,
-        CommonModule,
         HlmFormFieldModule,
         HlmInputDirective,
         BrnSelectImports,

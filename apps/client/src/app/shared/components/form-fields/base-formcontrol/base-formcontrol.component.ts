@@ -9,7 +9,6 @@ import {
 
 @Component({
     selector: 'app-base-formcontrol',
-    standalone: true,
     imports: [],
     template: '',
     styleUrl: './base-formcontrol.component.scss',

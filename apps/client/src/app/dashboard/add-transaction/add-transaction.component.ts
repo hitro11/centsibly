@@ -32,7 +32,6 @@ import { HlmSpinnerComponent } from '@spartan-ng/ui-spinner-helm';
 
 @Component({
     selector: 'app-add-transaction',
-    standalone: true,
     providers: [provideIcons({ lucideCheckCircle })],
     imports: [
         BrnSelectImports,

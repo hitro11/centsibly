@@ -11,7 +11,6 @@ import { CategoryRow } from '../budget-overview';
 
 @Component({
     selector: 'app-expense-category-summary',
-    standalone: true,
     imports: [CurrencyPipe],
     templateUrl: './expense-category-summary.component.html',
 })

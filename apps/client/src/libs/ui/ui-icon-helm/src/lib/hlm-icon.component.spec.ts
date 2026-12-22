@@ -7,7 +7,6 @@ import { HlmIconComponent } from './hlm-icon.component';
 
 @Component({
     selector: 'hlm-mock',
-    standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [HlmIconComponent],
     providers: [provideIcons({ lucideCheck })],

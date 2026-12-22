@@ -4,7 +4,6 @@ import { Router, RouterModule } from '@angular/router';
 
 @Component({
     selector: 'app-sidenav-menu-item',
-    standalone: true,
     imports: [CommonModule, RouterModule],
     templateUrl: './sidenav-menu-item.component.html',
     styleUrl: './sidenav-menu-item.component.scss',

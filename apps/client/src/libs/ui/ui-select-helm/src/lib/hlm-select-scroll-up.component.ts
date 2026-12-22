@@ -4,7 +4,6 @@ import { HlmIconComponent, provideIcons } from '@spartan-ng/ui-icon-helm';
 
 @Component({
     selector: 'hlm-select-scroll-up',
-    standalone: true,
     imports: [HlmIconComponent],
     providers: [provideIcons({ lucideChevronUp })],
     host: {

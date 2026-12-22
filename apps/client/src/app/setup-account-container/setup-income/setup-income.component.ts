@@ -39,7 +39,6 @@ import { DeepPartialWithNull } from '../../shared/types';
 
 @Component({
     selector: 'app-setup-income',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         CommonModule,

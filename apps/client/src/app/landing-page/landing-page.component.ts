@@ -4,7 +4,6 @@ import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
 
 @Component({
     selector: 'app-landing-page',
-    standalone: true,
     imports: [RouterLink, HlmButtonDirective],
     templateUrl: './landing-page.component.html',
     styleUrl: './landing-page.component.scss',

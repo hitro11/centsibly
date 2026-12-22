@@ -16,7 +16,6 @@ import { AuthenticationService } from './services/authentication.service';
 @Component({
     selector: 'app-auth',
     imports: [],
-    standalone: true,
     templateUrl: './auth.component.html',
     styleUrl: './auth.component.scss',
 })

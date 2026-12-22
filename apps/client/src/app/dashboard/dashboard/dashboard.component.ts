@@ -71,7 +71,6 @@ import { BudgetOverview, buildBudgetOverview } from './budget-overview';
 
 @Component({
     selector: 'app-dashboard',
-    standalone: true,
     imports: [
         HlmButtonDirective,
         HlmIconComponent,

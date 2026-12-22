@@ -9,7 +9,6 @@ import { lucideMoon, lucideSun } from '@ng-icons/lucide';
 import { HlmMenuModule } from '@spartan-ng/ui-menu-helm';
 @Component({
     selector: 'app-header',
-    standalone: true,
     imports: [
         HeaderProfileDropdownComponent,
         HlmButtonDirective,

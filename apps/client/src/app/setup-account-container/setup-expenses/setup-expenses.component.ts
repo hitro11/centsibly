@@ -61,7 +61,6 @@ import { DeepPartialWithNull } from '../../shared/types';
 
 @Component({
     selector: 'app-setup-expenses',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         CommonModule,

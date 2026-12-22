@@ -31,7 +31,6 @@ const SAVE_FAILED_MESSAGE = "Couldn't save your budget. Please try again.";
 
 @Component({
     selector: 'app-setup-account-container',
-    standalone: true,
     imports: [
         ReactiveFormsModule,
         CommonModule,

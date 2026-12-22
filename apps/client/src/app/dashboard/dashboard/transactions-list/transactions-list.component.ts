@@ -19,7 +19,6 @@ import { toTitleCase } from '../../../shared/utils';
 
 @Component({
     selector: 'app-transactions-list',
-    standalone: true,
     imports: [
         HlmCaptionComponent,
         HlmTableComponent,

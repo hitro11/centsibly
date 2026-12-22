@@ -40,7 +40,6 @@ import { UserService } from '../../../../setup-account-container/services/user.s
 
 @Component({
     selector: 'app-header-profile-dropdown',
-    standalone: true,
     imports: [
         BrnMenuTriggerDirective,
         HlmMenuComponent,

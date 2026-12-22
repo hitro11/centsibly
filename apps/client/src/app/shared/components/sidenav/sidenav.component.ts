@@ -10,7 +10,6 @@ import { AuthenticationService } from '../../../auth/services/authentication.ser
 
 @Component({
     selector: 'app-sidenav',
-    standalone: true,
     imports: [
         RouterOutlet,
         HeaderComponent,

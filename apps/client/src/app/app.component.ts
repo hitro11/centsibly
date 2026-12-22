@@ -30,7 +30,6 @@ SuperTokens.init({
 
 @Component({
     selector: 'app-root',
-    standalone: true,
     imports: [
         RouterOutlet,
         CommonModule,

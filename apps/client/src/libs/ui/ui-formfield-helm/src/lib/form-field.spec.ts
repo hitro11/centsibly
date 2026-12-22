@@ -21,7 +21,6 @@ const DIRECTIVES = [
 ];
 
 @Component({
-    standalone: true,
     selector: 'single-form-field-example',
     imports: [ReactiveFormsModule, ...DIRECTIVES],
     template: `
@@ -47,7 +46,6 @@ class SingleFormFieldMock {
 }
 
 @Component({
-    standalone: true,
     selector: 'single-form-field-dirty-example',
     imports: [ReactiveFormsModule, ...DIRECTIVES],
     template: `

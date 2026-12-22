@@ -42,7 +42,6 @@ type SelectTriggerVariants = VariantProps<typeof selectTriggerVariants>;
 
 @Component({
     selector: 'hlm-select-trigger',
-    standalone: true,
     imports: [BrnSelectTriggerDirective, HlmIconComponent],
     providers: [provideIcons({ lucideChevronDown })],
     template: `

@@ -20,7 +20,6 @@ import { HlmDialogCloseDirective } from './hlm-dialog-close.directive';
 
 @Component({
     selector: 'hlm-dialog-content',
-    standalone: true,
     imports: [
         NgComponentOutlet,
         BrnDialogCloseDirective,

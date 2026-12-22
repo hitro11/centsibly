@@ -3,7 +3,6 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
     selector: 'app-sidenav-community-item',
-    standalone: true,
     imports: [],
     templateUrl: './sidenav-community-item.component.html',
     styleUrl: './sidenav-community-item.component.scss',

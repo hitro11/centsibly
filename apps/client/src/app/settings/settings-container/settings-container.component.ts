@@ -33,7 +33,6 @@ import { SetupIncomeComponent } from '../../setup-account-container/setup-income
 import { defer, finalize } from 'rxjs';
 @Component({
     selector: 'app-settings-container',
-    standalone: true,
     imports: [
         BrnSeparatorComponent,
         HlmSeparatorDirective,

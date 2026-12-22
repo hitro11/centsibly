@@ -6,7 +6,6 @@ import type { ClassValue } from 'clsx';
 
 @Component({
     selector: 'hlm-menu-item-check',
-    standalone: true,
     providers: [provideIcons({ lucideCheck })],
     imports: [HlmIconComponent],
     template: `

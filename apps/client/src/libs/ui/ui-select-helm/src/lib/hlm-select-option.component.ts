@@ -14,7 +14,6 @@ import type { ClassValue } from 'clsx';
 
 @Component({
     selector: 'hlm-option',
-    standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     hostDirectives: [BrnSelectOptionDirective],
     providers: [provideIcons({ lucideCheck })],

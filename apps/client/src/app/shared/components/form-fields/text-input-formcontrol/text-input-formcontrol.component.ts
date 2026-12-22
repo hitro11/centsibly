@@ -12,6 +12,7 @@ import { NG_VALUE_ACCESSOR } from '@angular/forms';
             multi: true,
         },
     ],
+    standalone: false,
 })
 export class TextInputComponent extends BaseFormcontrolComponent {
     type = input<'text' | 'email' | 'password'>('text');

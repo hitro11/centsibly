@@ -1,12 +1,13 @@
 import {
-    Component,
-    OnDestroy,
-    AfterViewInit,
-    Renderer2,
-    Inject,
-    inject,
+  Component,
+  OnDestroy,
+  AfterViewInit,
+  Renderer2,
+  Inject,
+  inject,
+  DOCUMENT
 } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+
 import { ThemeService } from '../shared/services/theme.service';
 import { environment } from '../../../environments/environment';
 import { UserService } from '../setup-account-container/services/user.service';

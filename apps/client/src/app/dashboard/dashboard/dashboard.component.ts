@@ -1,4 +1,5 @@
 import {
+    ChangeDetectionStrategy,
     AfterViewChecked,
     Component,
     effect,
@@ -56,6 +57,7 @@ import { AsyncPipe, CurrencyPipe } from '@angular/common';
 import { BudgetOverview, buildBudgetOverview } from './budget-overview';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-dashboard',
     imports: [
         AddTransactionComponent,

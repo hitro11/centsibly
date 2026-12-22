@@ -1,7 +1,14 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    EventEmitter,
+    Input,
+    Output,
+} from '@angular/core';
 // import  from '';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-sidenav-community-item',
     imports: [],
     templateUrl: './sidenav-community-item.component.html',

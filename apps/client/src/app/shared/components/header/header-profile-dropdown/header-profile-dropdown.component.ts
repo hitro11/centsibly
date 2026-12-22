@@ -1,5 +1,10 @@
 import { AuthenticationService } from './../../../../auth/services/authentication.service';
-import { Component, inject, OnInit } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    inject,
+    OnInit,
+} from '@angular/core';
 import { LocalStorageService } from '../../../services/local-storage.service';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
@@ -20,6 +25,7 @@ import { Router } from '@angular/router';
 import { UserService } from '../../../../setup-account-container/services/user.service';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-header-profile-dropdown',
     imports: [NgIcon, HlmDropdownMenuImports, HlmAlertDialogImports],
     templateUrl: './header-profile-dropdown.component.html',

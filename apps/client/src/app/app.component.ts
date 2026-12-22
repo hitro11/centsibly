@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/components/header/header.component';
 import { ThemeService } from './shared/services/theme.service';
@@ -29,6 +29,7 @@ SuperTokens.init({
 });
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-root',
     imports: [RouterOutlet, HeaderComponent, SidenavComponent, HlmButton],
     templateUrl: './app.component.html',

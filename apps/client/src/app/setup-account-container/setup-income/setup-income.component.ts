@@ -1,4 +1,5 @@
 import {
+    ChangeDetectionStrategy,
     AfterViewChecked,
     ChangeDetectorRef,
     Component,
@@ -32,6 +33,7 @@ import { LocalStorageService } from '../../shared/services/local-storage.service
 import { DeepPartialWithNull } from '../../shared/types';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-setup-income',
     imports: [
         ReactiveFormsModule,

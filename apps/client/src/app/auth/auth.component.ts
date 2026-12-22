@@ -1,11 +1,12 @@
 import {
-  Component,
-  OnDestroy,
-  AfterViewInit,
-  Renderer2,
-  Inject,
-  inject,
-  DOCUMENT
+    ChangeDetectionStrategy,
+    Component,
+    OnDestroy,
+    AfterViewInit,
+    Renderer2,
+    Inject,
+    inject,
+    DOCUMENT,
 } from '@angular/core';
 
 import { ThemeService } from '../shared/services/theme.service';
@@ -15,6 +16,7 @@ import { BudgetService } from '../setup-account-container/services/budget/budget
 import { AuthenticationService } from './services/authentication.service';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-auth',
     imports: [],
     templateUrl: './auth.component.html',

@@ -1,4 +1,5 @@
 import {
+    ChangeDetectionStrategy,
     Component,
     computed,
     inject,
@@ -29,6 +30,7 @@ import { SetupExpensesComponent } from '../../setup-account-container/setup-expe
 import { SetupIncomeComponent } from '../../setup-account-container/setup-income/setup-income.component';
 import { defer, finalize } from 'rxjs';
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-settings-container',
     imports: [
         SetupAccountContainerComponent,

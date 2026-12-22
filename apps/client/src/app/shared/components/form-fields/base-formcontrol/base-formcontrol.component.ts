@@ -1,4 +1,9 @@
-import { Component, forwardRef, input } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    forwardRef,
+    input,
+} from '@angular/core';
 import {
     ControlValueAccessor,
     FormControl,
@@ -8,6 +13,7 @@ import {
 } from '@angular/forms';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-base-formcontrol',
     imports: [],
     template: '',

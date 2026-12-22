@@ -1,5 +1,10 @@
 import { AuthenticationService } from '../../../auth/services/authentication.service';
-import { Component, inject, Signal } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    inject,
+    Signal,
+} from '@angular/core';
 import { ThemeService } from '../../services/theme.service';
 import { HeaderProfileDropdownComponent } from './header-profile-dropdown/header-profile-dropdown.component';
 import { Router, RouterLink } from '@angular/router';
@@ -7,6 +12,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideMoon, lucideSun } from '@ng-icons/lucide';
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-header',
     imports: [HeaderProfileDropdownComponent, HlmButton, NgIcon, RouterLink],
     providers: [provideIcons({ lucideMoon, lucideSun })],

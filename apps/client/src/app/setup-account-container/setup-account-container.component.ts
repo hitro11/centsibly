@@ -1,6 +1,13 @@
 import { CURRENCIES } from '@centsibly/utils/constants';
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    inject,
+    OnInit,
+    signal,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmLabel } from '@spartan-ng/helm/label';
@@ -23,6 +30,7 @@ const INVALID_DATA_MESSAGE = 'Please check your entries and try again.';
 const SAVE_FAILED_MESSAGE = "Couldn't save your budget. Please try again.";
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-setup-account-container',
     imports: [
         ReactiveFormsModule,

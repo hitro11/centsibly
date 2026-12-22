@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HlmButton } from '@spartan-ng/helm/button';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-landing-page',
     imports: [RouterLink, HlmButton],
     templateUrl: './landing-page.component.html',

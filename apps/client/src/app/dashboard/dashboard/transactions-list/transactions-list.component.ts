@@ -1,5 +1,6 @@
 import { TransactionService } from './../../services/transaction.service';
 import {
+    ChangeDetectionStrategy,
     Component,
     inject,
     Input,
@@ -12,6 +13,7 @@ import { Transaction } from 'utils/schemas/schemas';
 import { toTitleCase } from '../../../shared/utils';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-transactions-list',
     imports: [HlmTableImports],
     templateUrl: './transactions-list.component.html',

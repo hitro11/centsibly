@@ -1,5 +1,6 @@
 import { TransactionService } from './../services/transaction.service';
 import {
+    ChangeDetectionStrategy,
     Component,
     inject,
     input,
@@ -27,6 +28,7 @@ import { catchError, EMPTY, of, Subject, takeUntil, tap, timer } from 'rxjs';
 import { HlmSpinner } from '@spartan-ng/helm/spinner';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-add-transaction',
     providers: [provideIcons({ lucideCheckCircle })],
     imports: [

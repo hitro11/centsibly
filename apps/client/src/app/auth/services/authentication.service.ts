@@ -1,12 +1,10 @@
 import { HTTPresponse } from '@centsibly/utils/httpTypes';
-import Session from 'supertokens-web-js/recipe/session';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { effect, inject, Injectable, signal } from '@angular/core';
 import { LocalStorageService } from '../../shared/services/local-storage.service';
-import EmailVerification from 'supertokens-web-js/recipe/emailverification';
-import SuperTokens from 'supertokens-web-js';
+import { loadSuperTokens } from '../supertokens';
 
 @Injectable({
     providedIn: 'root',
@@ -25,17 +23,20 @@ export class AuthenticationService {
     }
 
     async checkAuthStatus(): Promise<void> {
+        const { Session } = await loadSuperTokens();
         this._isUserLoggedIn.set(await Session.doesSessionExist());
     }
 
     async signout(): Promise<void> {
         console.log('goodbye!');
+        const { Session } = await loadSuperTokens();
         await Session.signOut();
         this.router.navigate(['/auth']);
         this._isUserLoggedIn.set(false);
     }
 
     async getUserId(): Promise<string> {
+        const { Session } = await loadSuperTokens();
         if (await Session.doesSessionExist()) {
             return Session.getUserId();
         } else {
@@ -67,6 +68,7 @@ export class AuthenticationService {
 
     async isUserEmailVerified(): Promise<boolean> {
         try {
+            const { EmailVerification } = await loadSuperTokens();
             const isVerified = await EmailVerification.isEmailVerified();
             return isVerified.status === 'OK' && isVerified.isVerified;
         } catch (error) {

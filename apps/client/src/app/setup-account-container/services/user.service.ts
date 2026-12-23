@@ -3,7 +3,7 @@ import { firstValueFrom, Observable } from 'rxjs';
 import { effect, Injectable, signal, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
-import Session from 'supertokens-web-js/recipe/session';
+import { loadSuperTokens } from '../../auth/supertokens';
 import { AccountInfo } from 'utils/schemas/schemas';
 
 @Injectable({
@@ -18,6 +18,7 @@ export class UserService {
     }
 
     async setUserEmail() {
+        const { Session } = await loadSuperTokens();
         if (!(await Session.doesSessionExist())) {
             return;
         }

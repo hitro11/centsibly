@@ -5,28 +5,7 @@ import { ThemeService } from './shared/services/theme.service';
 
 import { AuthenticationService } from './auth/services/authentication.service';
 import { SidenavComponent } from './shared/components/sidenav/sidenav.component';
-import SuperTokens from 'supertokens-web-js';
-import Session from 'supertokens-web-js/recipe/session';
-import { environment } from '../../environments/environment';
-import ThirdParty from 'supertokens-web-js/recipe/thirdparty';
-import EmailPassword from 'supertokens-web-js/recipe/emailpassword';
 import { HlmButton } from '@spartan-ng/helm/button';
-import EmailVerification from 'supertokens-web-js/recipe/emailverification';
-
-SuperTokens.init({
-    appInfo: {
-        appName: 'Centsibly',
-        apiDomain: environment.SERVER_URL,
-        apiBasePath: '/auth',
-    },
-
-    recipeList: [
-        EmailPassword.init(),
-        ThirdParty.init(),
-        EmailVerification.init(),
-        Session.init(),
-    ],
-});
 
 @Component({
     changeDetection: ChangeDetectionStrategy.Eager,

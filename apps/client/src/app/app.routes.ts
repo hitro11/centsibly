@@ -1,45 +1,68 @@
-import { VerifyEmailComponent } from './login/verify-email/verify-email.component';
 import { Routes } from '@angular/router';
-import { AuthComponent } from './auth/auth.component';
-import { LandingPageComponent } from './landing-page/landing-page.component';
-import { GoogleCallbackComponent } from './auth/callbacks/google-callback.component';
-import { GithubCallbackComponent } from './auth/callbacks/github-callback.component';
-import { SetupAccountContainerComponent } from './setup-account-container/setup-account-container.component';
 import { AuthGuard } from './routeGuards/auth.guard';
-import { DashboardComponent } from './dashboard/dashboard/dashboard.component';
 import { NoAuthGuard } from './routeGuards/no-auth.guard';
-import { SettingsContainerComponent } from './settings/settings-container/settings-container.component';
 import { IsSetupCompleteGuard } from './routeGuards/is-setup-complete.guard';
 
 export const routes: Routes = [
     {
         path: '',
-        component: LandingPageComponent,
+        loadComponent: () =>
+            import('./landing-page/landing-page.component').then(
+                (m) => m.LandingPageComponent
+            ),
         canActivate: [NoAuthGuard],
         data: { redirectTo: '/dashboard' },
     },
     {
         path: 'auth',
-        component: AuthComponent,
+        loadComponent: () =>
+            import('./auth/auth.component').then((m) => m.AuthComponent),
         children: [
-            { path: 'verify-email', component: VerifyEmailComponent },
-            { path: 'callback/google', component: GoogleCallbackComponent },
-            { path: 'callback/github', component: GithubCallbackComponent },
+            {
+                path: 'verify-email',
+                loadComponent: () =>
+                    import('./login/verify-email/verify-email.component').then(
+                        (m) => m.VerifyEmailComponent
+                    ),
+            },
+            {
+                path: 'callback/google',
+                loadComponent: () =>
+                    import('./auth/callbacks/google-callback.component').then(
+                        (m) => m.GoogleCallbackComponent
+                    ),
+            },
+            {
+                path: 'callback/github',
+                loadComponent: () =>
+                    import('./auth/callbacks/github-callback.component').then(
+                        (m) => m.GithubCallbackComponent
+                    ),
+            },
         ],
     },
     {
         path: 'setup',
-        component: SetupAccountContainerComponent,
+        loadComponent: () =>
+            import(
+                './setup-account-container/setup-account-container.component'
+            ).then((m) => m.SetupAccountContainerComponent),
         canActivate: [AuthGuard, IsSetupCompleteGuard],
     },
     {
         path: 'dashboard',
-        component: DashboardComponent,
+        loadComponent: () =>
+            import('./dashboard/dashboard/dashboard.component').then(
+                (m) => m.DashboardComponent
+            ),
         canActivate: [AuthGuard],
     },
     {
         path: 'settings',
-        component: SettingsContainerComponent,
+        loadComponent: () =>
+            import(
+                './settings/settings-container/settings-container.component'
+            ).then((m) => m.SettingsContainerComponent),
         canActivate: [AuthGuard],
     },
 ];

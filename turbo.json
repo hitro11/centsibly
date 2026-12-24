@@ -10,6 +10,10 @@
       "dependsOn": ["^check-types"]
     },
     "lint": {},
+    "test": {
+      "dependsOn": ["^build"],
+      "passThroughEnv": ["CHROME_BIN"]
+    },
     "dev": {
       "dependsOn": ["^build"],
       "persistent": true,

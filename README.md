@@ -40,3 +40,14 @@ turbo run dev
 ```
 
 6. Open a web browser and navigate to http://localhost:4200
+
+<br>
+
+### Checks
+CI runs these on every pull request to `main`:
+```
+pnpm lint
+pnpm build
+pnpm test
+```
+The tests run once in headless Chrome. If Chrome isn't found, set `CHROME_BIN` to its path.
